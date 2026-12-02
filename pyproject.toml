@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exact-gpu-jpeg2000"
+version = "0.1.0.dev0"
+description = "JPEG 2000 decoding on NVIDIA GPUs with OpenJPEG's exact samples"
+readme = "README.md"
+requires-python = ">=3.10"   # no 3.11+ syntax or modules; only 3.12 has been run (README, "Tested configuration")
+authors = [{ name = "Luke Riley" }]
+dependencies = ["numpy>=1.24"]
+license = "MIT"
+license-files = ["LICENSE", "licenses/*"]   # licenses/: OpenJPEG's BSD 2-clause notices (ported code)
+keywords = ["jpeg2000", "jpeg-2000", "j2k", "jp2", "openjpeg", "gpu", "cuda", "decoder"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: GPU :: NVIDIA CUDA :: 12",
+    "Intended Audience :: Science/Research",
+    "Operating System :: Microsoft :: Windows :: Windows 10",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+[project.urls]
+Homepage = "https://github.com/mrluker/exact-gpu-jpeg2000"
+Documentation = "https://github.com/mrluker/exact-gpu-jpeg2000/tree/main/docs"
+Issues = "https://github.com/mrluker/exact-gpu-jpeg2000/issues"
+
+[project.optional-dependencies]
+cuda12 = ["cupy-cuda12x[ctk]>=13"]
+measure = ["pillow>=10"]          # configure(): the per-machine CPU/GPU crossing is measured on Pillow-encoded images
+test = ["pillow>=10", "pytest>=9.2"]   # tests/: each file runs as a script or under pytest (most need a GPU and
+                                        # libopenjp2 2.5.4)
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+exact_gpu_jpeg2000 = ["_kernels.cu", "_t1_port.cuh", "_t2_core.h", "_route_defaults.json", "*.dll", "*.so",
+                      "*.dylib"]

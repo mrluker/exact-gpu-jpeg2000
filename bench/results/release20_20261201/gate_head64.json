@@ -1,0 +1,7175 @@
+{
+ "conditions": {
+  "openjpeg": "2.5.4",
+  "openjpeg_path": "openjp2 (local build)",
+  "tier2": [
+   "native helper (CPU)",
+   "EJ2K_TIER2=auto; faster than one GPU thread per tile"
+  ],
+  "t1_route": "by passes",
+  "to_host": false,
+  "host_copies": {
+   "mode": "page-locked arrays from a pool",
+   "live_limit_mb": 4071,
+   "cache_limit_mb": 1017,
+   "ram_mb": 16286,
+   "live_mb": 0.0,
+   "cached_mb": 0.0,
+   "fallbacks": 0
+  },
+  "commit": "8592974f4919de6b956bb15e4c155ce4bacf96c9",
+  "src_modified": false,
+  "hash": "ej2k-hash-v2",
+  "date": "2026-12-01 18:37"
+ },
+ "summary": {
+  "conformance:declined": 18,
+  "conformance:identical": 39,
+  "generated:identical": 893,
+  "medical:identical": 40,
+  "nonregression:declined": 118,
+  "nonregression:identical": 35,
+  "satellite:identical": 5
+ },
+ "reasons": [
+  [
+   "Unsupported: JP2 channel definition (cdef)",
+   13
+  ],
+  [
+   "CodestreamError: SIZ image / tile geometry",
+   11
+  ],
+  [
+   "Unsupported: JP2 palette (pclr/cmap): OpenJPEG expands it",
+   9
+  ],
+  [
+   "Unsupported: progression order change (POC)",
+   6
+  ],
+  [
+   "Unsupported: tile-part count differs from TNsot",
+   6
+  ],
+  [
+   "Unsupported: packed packet headers (PPM)",
+   5
+  ],
+  [
+   "CodestreamError: COD progression/layers/MCT",
+   4
+  ],
+  [
+   "Unsupported: no EOC marker (truncated file?)",
+   4
+  ],
+  [
+   "Unsupported: Part 15 (HTJ2K) or Part 2 capabilities marker",
+   4
+  ],
+  [
+   "Unsupported: packed packet headers (PPT)",
+   3
+  ],
+  [
+   "CodestreamError: main header without COD or QCD",
+   3
+  ],
+  [
+   "Unsupported: fewer quantization exponents than bands",
+   3
+  ],
+  [
+   "Unsupported: tile-parts out of order",
+   3
+  ],
+  [
+   "CodestreamError: SIZ tile origin",
+   3
+  ],
+  [
+   "GpuDeclined: zero-bitplane count beyond the band's bit depth",
+   2
+  ],
+  [
+   "Unsupported: MCT with fewer than 3 components (OpenJPEG warns)",
+   2
+  ],
+  [
+   "Unsupported: 'cmap' box outside jp2h (OpenJPEG applies it)",
+   2
+  ],
+  [
+   "CodestreamError: jp2h sub-box b'colr' bad length",
+   2
+  ],
+  [
+   "Unsupported: jp2c box length past the end of the file",
+   2
+  ],
+  [
+   "CodestreamError: ihdr: bad width, height or component count (OpenJPEG fails)",
+   2
+  ],
+  [
+   "CodestreamError: precision > 38",
+   2
+  ],
+  [
+   "Unsupported: tile-part runs past the end of the data (truncated file)",
+   2
+  ],
+  [
+   "Unsupported: image coordinates of 2^30 or more (OpenJPEG fails on some near 2^31)",
+   2
+  ],
+  [
+   "Unsupported: JP2 header and codestream disagree on the size",
+   2
+  ],
+  [
+   "CodestreamError: expected SOT or EOC at 568, found 19C0",
+   2
+  ],
+  [
+   "Unsupported: 9 tiles without data",
+   1
+  ],
+  [
+   "GpuDeclined: SOP marker missing where the COD says there is one (OpenJPEG warns)",
+   1
+  ],
+  [
+   "Unsupported: MCT on components of different sizes (OpenJPEG warns and skips it)",
+   1
+  ],
+  [
+   "GpuDeclined: code-block length field over 32 bits (OpenJPEG fails); zero-bitplane count beyond the band's bit ",
+   1
+  ],
+  [
+   "CodestreamError: box b'jp2h' length 7 out of range",
+   1
+  ],
+  [
+   "CodestreamError: tile index out of range",
+   1
+  ],
+  [
+   "CodestreamError: tile-part marker length",
+   1
+  ],
+  [
+   "CodestreamError: RGN",
+   1
+  ],
+  [
+   "Unsupported: 13798 tiles without data",
+   1
+  ],
+  [
+   "CodestreamError: expected a marker at 2215, found AA14",
+   1
+  ],
+  [
+   "CodestreamError: expected a marker at 295, found F019",
+   1
+  ],
+  [
+   "CodestreamError: COC length",
+   1
+  ],
+  [
+   "CodestreamError: jp2h sub-box b'jp2c' bad length",
+   1
+  ],
+  [
+   "CodestreamError: box b'ftyp' length 268435476 out of range",
+   1
+  ],
+  [
+   "CodestreamError: box b'jp2h' length 4194349 out of range",
+   1
+  ],
+  [
+   "Unsupported: wavelet transform 17 (Part 2)",
+   1
+  ],
+  [
+   "CodestreamError: QCC component",
+   1
+  ],
+  [
+   "CodestreamError: component subsampling 0",
+   1
+  ],
+  [
+   "CodestreamError: more than 65535 tiles",
+   1
+  ],
+  [
+   "CodestreamError: expected SOT or EOC at 136, found 4FFF",
+   1
+  ],
+  [
+   "CodestreamError: expected a marker at 328, found CBAB",
+   1
+  ],
+  [
+   "CodestreamError: expected SOT or EOC at 16249, found 8080",
+   1
+  ],
+  [
+   "CodestreamError: marker FF93 length",
+   1
+  ],
+  [
+   "CodestreamError: box b'ftyp' length 3556769812 out of range",
+   1
+  ],
+  [
+   "CodestreamError: box b'ftyp' length 2986344468 out of range",
+   1
+  ],
+  [
+   "CodestreamError: expected a marker in a tile-part header at 1811",
+   1
+  ],
+  [
+   "CodestreamError: expected a marker in a tile-part header at 2937",
+   1
+  ],
+  [
+   "CodestreamError: jp2h sub-box b'\\x00\\x00\\x00\\x06' bad length",
+   1
+  ],
+  [
+   "CodestreamError: jp2c before jp2h (OpenJPEG fails)",
+   1
+  ],
+  [
+   "Unsupported: marker EPH in the main header",
+   1
+  ],
+  [
+   "CodestreamError: expected SOT or EOC at 44541, found 221A",
+   1
+  ],
+  [
+   "CodestreamError: cdef size",
+   1
+  ],
+  [
+   "CodestreamError: COD Scod reserved bits",
+   1
+  ],
+  [
+   "CodestreamError: precinct exponent 0 above resolution 0",
+   1
+  ],
+  [
+   "CodestreamError: expected a marker at 110, found FF00",
+   1
+  ],
+  [
+   "Unsupported: 96 tiles without data",
+   1
+  ],
+  [
+   "CodestreamError: SIZ length",
+   1
+  ]
+ ],
+ "regressions": [],
+ "files": [
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/a1_mono.j2c",
+   "seconds": 0.6983189999591559,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/a2_colr.j2c",
+   "seconds": 0.027884399984031916,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/a3_mono.j2c",
+   "seconds": 0.022422400070354342,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/a4_colr.j2c",
+   "seconds": 0.025751600041985512,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/a5_mono.j2c",
+   "seconds": 0.020200000144541264,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/a6_mono_colr.j2c",
+   "seconds": 0.02999800001271069,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/b1_mono.j2c",
+   "seconds": 0.02334249997511506,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/b2_mono.j2c",
+   "status": "declined",
+   "reason": "Unsupported: 9 tiles without data"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/b3_mono.j2c",
+   "seconds": 0.017304299864917994,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/c1_mono.j2c",
+   "seconds": 0.01847799983806908,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/c2_mono.j2c",
+   "seconds": 0.01851570000872016,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/d1_colr.j2c",
+   "seconds": 0.022018699906766415,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/d2_colr.j2c",
+   "seconds": 0.026822700165212154,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/e1_colr.j2c",
+   "status": "declined",
+   "reason": "Unsupported: progression order change (POC)"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/e2_colr.j2c",
+   "seconds": 0.024976500077173114,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/f1_mono.j2c",
+   "seconds": 0.01971130003221333,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/f2_mono.j2c",
+   "status": "declined",
+   "reason": "GpuDeclined: SOP marker missing where the COD says there is one (OpenJPEG warns)"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/file1.jp2",
+   "seconds": 0.054594899993389845,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/file2.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 channel definition (cdef)"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/file3.jp2",
+   "seconds": 0.042463399935513735,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/file4.jp2",
+   "seconds": 0.034667500061914325,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/file5.jp2",
+   "seconds": 0.03583599999547005,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/file6.jp2",
+   "seconds": 0.0463340999558568,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/file7.jp2",
+   "seconds": 0.06810259982012212,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/file8.jp2",
+   "seconds": 0.026857299963012338,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/file9.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 palette (pclr/cmap): OpenJPEG expands it"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/g1_colr.j2c",
+   "status": "declined",
+   "reason": "Unsupported: packed packet headers (PPM)"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/g2_colr.j2c",
+   "status": "declined",
+   "reason": "Unsupported: packed packet headers (PPM)"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/g3_colr.j2c",
+   "status": "declined",
+   "reason": "Unsupported: packed packet headers (PPM)"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/g4_colr.j2c",
+   "status": "declined",
+   "reason": "Unsupported: packed packet headers (PPT)"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_01.j2k",
+   "seconds": 0.017100700177252293,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_02.j2k",
+   "seconds": 0.012796000111848116,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_03.j2k",
+   "status": "declined",
+   "reason": "Unsupported: progression order change (POC)"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_04.j2k",
+   "seconds": 0.049857200123369694,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_05.j2k",
+   "seconds": 0.07525200000964105,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_06.j2k",
+   "status": "declined",
+   "reason": "GpuDeclined: zero-bitplane count beyond the band's bit depth"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_07.j2k",
+   "status": "declined",
+   "reason": "Unsupported: progression order change (POC)"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_08.j2k",
+   "seconds": 0.15292689995840192,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_09.j2k",
+   "seconds": 0.014784500002861023,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_10.j2k",
+   "seconds": 0.017692900029942393,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_11.j2k",
+   "seconds": 0.00941020017489791,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_12.j2k",
+   "seconds": 0.011822400148957968,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_13.j2k",
+   "status": "declined",
+   "reason": "Unsupported: progression order change (POC)"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_14.j2k",
+   "seconds": 0.018540300196036696,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_15.j2k",
+   "status": "declined",
+   "reason": "Unsupported: progression order change (POC)"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p0_16.j2k",
+   "seconds": 0.018063000170513988,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p1_01.j2k",
+   "seconds": 0.013501399895176291,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p1_02.j2k",
+   "status": "declined",
+   "reason": "Unsupported: packed packet headers (PPT)"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p1_03.j2k",
+   "status": "declined",
+   "reason": "Unsupported: packed packet headers (PPM)"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p1_04.j2k",
+   "seconds": 0.1301548001356423,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p1_05.j2k",
+   "status": "declined",
+   "reason": "Unsupported: packed packet headers (PPM)"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p1_06.j2k",
+   "status": "declined",
+   "reason": "Unsupported: packed packet headers (PPT)"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/p1_07.j2k",
+   "seconds": 0.01131199998781085,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/subsampling_1.jp2",
+   "seconds": 0.06797109986655414,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/subsampling_2.jp2",
+   "seconds": 0.047271199990063906,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/zoo1.jp2",
+   "seconds": 0.2962929999921471,
+   "status": "identical"
+  },
+  {
+   "set": "conformance",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/conformance/zoo2.jp2",
+   "seconds": 0.16509380005300045,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/0290cb77c5df21828fa74cf2ab2c84d8.SIGFPE.d25.31.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: SIZ image / tile geometry"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/123.j2c",
+   "status": "declined",
+   "reason": "Unsupported: MCT with fewer than 3 components (OpenJPEG warns)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/1336.pdf.asan.47.376.jp2",
+   "status": "declined",
+   "reason": "Unsupported: MCT on components of different sizes (OpenJPEG warns and skips it)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/147af3f1083de4393666b7d99b01b58b_signal_sigsegv_130c531_6155_5136.jp2",
+   "status": "declined",
+   "reason": "Unsupported: 'cmap' box outside jp2h (OpenJPEG applies it)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/1802.pdf.SIGSEGV.36e.894.jp2",
+   "status": "declined",
+   "reason": "GpuDeclined: code-block length field over 32 bits (OpenJPEG fails); zero-bitplane count beyond the band's bit depth"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/1851.pdf.SIGSEGV.ce9.948.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: box b'jp2h' length 7 out of range"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/1888.pdf.asan.35.988.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: main header without COD or QCD"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/2.pdf.SIGFPE.706.1112.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: tile index out of range"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/2236.pdf.SIGSEGV.398.1376.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: tile-part marker length"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/2539.pdf.SIGFPE.706.1712.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: SIZ image / tile geometry"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/26ccf3651020967f7778238ef5af08af.SIGFPE.d25.527.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: SIZ image / tile geometry"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/27ac957758a35d00d6765a0c86350d9c.SIGFPE.d25.537.jpc",
+   "status": "declined",
+   "reason": "CodestreamError: SIZ image / tile geometry"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/2977.pdf.asan.67.2198.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: COD progression/layers/MCT"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/3635.pdf.asan.77.2930.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: RGN"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/3672da2f1f67bbecad27d7181b4e9d7c.SIGFPE.d25.805.jpc",
+   "status": "declined",
+   "reason": "CodestreamError: SIZ image / tile geometry"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/4035.pdf.SIGSEGV.d8b.3375.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: SIZ image / tile geometry"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/4149.pdf.SIGSEGV.cf7.3501.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 channel definition (cdef)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/4241ac039aba57e6a9c948d519d94216_asan_heap-oob_14650f2_7469_602.jp2",
+   "status": "declined",
+   "reason": "Unsupported: fewer quantization exponents than bands"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/451.pdf.SIGSEGV.5b5.3723.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 palette (pclr/cmap): OpenJPEG expands it"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/451.pdf.SIGSEGV.ce9.3723.jp2",
+   "status": "declined",
+   "reason": "Unsupported: tile-parts out of order"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/451.pdf.SIGSEGV.f4c.3723.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 palette (pclr/cmap): OpenJPEG expands it"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/Bretagne2.j2k",
+   "seconds": 0.25368590001016855,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/CT_Phillips_JPEG2K_Decompr_Problem.j2k",
+   "seconds": 0.034806199837476015,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/Cannotreaddatawithnosizeknown.j2k",
+   "seconds": 0.07301519997417927,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/MarkerIsNotCompliant.j2k",
+   "seconds": 0.054558799834921956,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/Marrin.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 channel definition (cdef)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/_00042.j2k",
+   "seconds": 0.10841620014980435,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/basn4a08.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 channel definition (cdef)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/basn6a08.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 channel definition (cdef)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/broken.jpc",
+   "status": "declined",
+   "reason": "Unsupported: 13798 tiles without data"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/broken1.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: jp2h sub-box b'colr' bad length"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/broken2.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: expected a marker at 2215, found AA14"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/broken3.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: jp2h sub-box b'colr' bad length"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/broken4.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: expected a marker at 295, found F019"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/bug.j2c",
+   "status": "declined",
+   "reason": "Unsupported: MCT with fewer than 3 components (OpenJPEG warns)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/buxI.j2k",
+   "seconds": 0.03444770001806319,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/buxR.j2k",
+   "seconds": 0.03358359984122217,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/cthead1.j2k",
+   "seconds": 0.02301519992761314,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/db11217111510058.jp2",
+   "status": "declined",
+   "reason": "Unsupported: jp2c box length past the end of the file"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/dwt_interleave_h.gsr105.jp2",
+   "status": "declined",
+   "reason": "Unsupported: fewer quantization exponents than bands"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_1000234.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: SIZ image / tile geometry"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_1000290.jp2",
+   "status": "declined",
+   "reason": "Unsupported: jp2c box length past the end of the file"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_1000671.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: ihdr: bad width, height or component count (OpenJPEG fails)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_1000691.jp2",
+   "status": "declined",
+   "reason": "Unsupported: tile-parts out of order"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_10025.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: precision > 38"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_1002767.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: SIZ tile origin"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_1013627.jp2",
+   "status": "declined",
+   "reason": "Unsupported: tile-part runs past the end of the data (truncated file)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_101463.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: SIZ tile origin"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_1015644.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: SIZ image / tile geometry"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_1103421.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: COC length"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_1178956.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: main header without COD or QCD"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_1377017.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: jp2h sub-box b'jp2c' bad length"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_1673169.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: box b'ftyp' length 268435476 out of range"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_1674177.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: box b'jp2h' length 4194349 out of range"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_20.jp2",
+   "status": "declined",
+   "reason": "Unsupported: wavelet transform 17 (Part 2)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/edf_c2_225881.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: SIZ image / tile geometry"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/file409752.jp2",
+   "status": "declined",
+   "reason": "Unsupported: no EOC marker (truncated file?)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/gdal_fuzzer_assert_in_opj_j2k_read_SQcd_SQcc.patch.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: QCC component"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/gdal_fuzzer_check_comp_dx_dy.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: component subsampling 0"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/gdal_fuzzer_check_number_of_tiles.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: more than 65535 tiles"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/gdal_fuzzer_unchecked_numresolutions.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: SIZ image / tile geometry"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/huge-tile-size.jp2",
+   "seconds": 0.014685000060126185,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/illegalcolortransform.j2k",
+   "status": "declined",
+   "reason": "Unsupported: no EOC marker (truncated file?)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue104_jpxstream.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 palette (pclr/cmap): OpenJPEG expands it"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue134.jp2",
+   "status": "declined",
+   "reason": "Unsupported: no EOC marker (truncated file?)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue135.j2k",
+   "seconds": 0.17868319991976023,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue142.j2k",
+   "seconds": 0.0903906999155879,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue1438.j2k",
+   "status": "declined",
+   "reason": "Unsupported: image coordinates of 2^30 or more (OpenJPEG fails on some near 2^31)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue1472-bigloop.j2k",
+   "status": "declined",
+   "reason": "CodestreamError: expected SOT or EOC at 136, found 4FFF"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue165.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: expected a marker at 328, found CBAB"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue171.jp2",
+   "seconds": 0.03877290012314916,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue188_beach_64bitsbox.jp2",
+   "seconds": 0.032855500001460314,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue205.jp2",
+   "seconds": 0.05552750010974705,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue206_image-000.jp2",
+   "status": "declined",
+   "reason": "Unsupported: tile-part count differs from TNsot"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue208.jp2",
+   "status": "declined",
+   "reason": "Unsupported: tile-part count differs from TNsot"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue211.jp2",
+   "seconds": 0.023058699909597635,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue226.j2k",
+   "status": "declined",
+   "reason": "CodestreamError: expected SOT or EOC at 16249, found 8080"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue228.j2k",
+   "seconds": 0.05554460012353957,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue235.jp2",
+   "status": "declined",
+   "reason": "Unsupported: 'cmap' box outside jp2h (OpenJPEG applies it)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue236-ESYCC-CDEF.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 channel definition (cdef)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue254.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 palette (pclr/cmap): OpenJPEG expands it"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue362-2863.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: marker FF93 length"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue362-2866.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: box b'ftyp' length 3556769812 out of range"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue362-2894.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: box b'ftyp' length 2986344468 out of range"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue363-4723.jp2",
+   "status": "declined",
+   "reason": "Unsupported: tile-part runs past the end of the data (truncated file)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue363-4740.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: expected a marker in a tile-part header at 1811"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue363-4792.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: expected a marker in a tile-part header at 2937"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue364-38.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: jp2h sub-box b'\\x00\\x00\\x00\\x06' bad length"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue364-903.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: jp2c before jp2h (OpenJPEG fails)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue390.jp2",
+   "status": "declined",
+   "reason": "Unsupported: tile-part count differs from TNsot"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue391.jp2",
+   "status": "declined",
+   "reason": "Unsupported: tile-parts out of order"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue393.jp2",
+   "status": "declined",
+   "reason": "Unsupported: marker EPH in the main header"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue395.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: expected SOT or EOC at 44541, found 221A"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue397.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: cdef size"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue399.j2k",
+   "status": "declined",
+   "reason": "GpuDeclined: zero-bitplane count beyond the band's bit depth"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue400.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: COD Scod reserved bits"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue408.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: main header without COD or QCD"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue411-ycc420.jp2",
+   "seconds": 0.0227681000251323,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue411-ycc422.jp2",
+   "seconds": 0.023891099961474538,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue411-ycc444.jp2",
+   "seconds": 0.022835700074210763,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue412.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 palette (pclr/cmap): OpenJPEG expands it"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue413.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: COD progression/layers/MCT"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue414.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 channel definition (cdef)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue418.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: precision > 38"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue420.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: precinct exponent 0 above resolution 0"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue427-illegal-tile-offset.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: SIZ tile origin"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue427-null-image-size.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: SIZ image / tile geometry"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue429.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 palette (pclr/cmap): OpenJPEG expands it"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue432.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 header and codestream disagree on the size"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue458.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 channel definition (cdef)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue475.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: COD progression/layers/MCT"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue476.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: expected a marker at 110, found FF00"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue495.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 header and codestream disagree on the size"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue559-eci-090-CIELab.jp2",
+   "status": "declined",
+   "reason": "Unsupported: tile-part count differs from TNsot"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue559-eci-091-CIELab.jp2",
+   "status": "declined",
+   "reason": "Unsupported: tile-part count differs from TNsot"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue653-zero-unknownbox.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 channel definition (cdef)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue725.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 channel definition (cdef)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue726.j2k",
+   "status": "declined",
+   "reason": "Unsupported: 96 tiles without data"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue733.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 channel definition (cdef)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue774.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 channel definition (cdef)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue775-2.j2k",
+   "status": "declined",
+   "reason": "CodestreamError: expected SOT or EOC at 568, found 19C0"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue775.j2k",
+   "status": "declined",
+   "reason": "CodestreamError: expected SOT or EOC at 568, found 19C0"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue818.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 channel definition (cdef)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue820.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: ihdr: bad width, height or component count (OpenJPEG fails)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue823.jp2",
+   "status": "declined",
+   "reason": "Unsupported: image coordinates of 2^30 or more (OpenJPEG fails on some near 2^31)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue826.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: SIZ length"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/issue979.j2k",
+   "seconds": 0.024198099970817566,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/j2k32.j2k",
+   "seconds": 0.03105869982391596,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/kakadu_v4-4_openjpegv2_broken.j2k",
+   "seconds": 0.14138009981252253,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/kodak_2layers_lrcp.j2c",
+   "seconds": 0.1611824999563396,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/mem-b2ace68c-1381.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 palette (pclr/cmap): OpenJPEG expands it"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/mem-b2b86b74-2753.jp2",
+   "status": "declined",
+   "reason": "Unsupported: JP2 palette (pclr/cmap): OpenJPEG expands it"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/merged.jp2",
+   "status": "declined",
+   "reason": "Unsupported: progression order change (POC)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/movie_00000.j2k",
+   "seconds": 0.10415949998423457,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/movie_00001.j2k",
+   "seconds": 0.08580659981817007,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/movie_00002.j2k",
+   "seconds": 0.0836225999519229,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/orb-blue10-lin-j2k.j2k",
+   "seconds": 0.029031299985945225,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/orb-blue10-lin-jp2.jp2",
+   "seconds": 0.005165399983525276,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/orb-blue10-win-j2k.j2k",
+   "seconds": 0.0054848999716341496,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/orb-blue10-win-jp2.jp2",
+   "seconds": 0.005078000016510487,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/oss-fuzz2785.jp2",
+   "status": "declined",
+   "reason": "CodestreamError: COD progression/layers/MCT"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/pacs.ge.j2k",
+   "seconds": 0.035421499982476234,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/relax.jp2",
+   "seconds": 0.03003779985010624,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/small_world_non_consecutive_tilepart_tlm.jp2",
+   "seconds": 0.027859700145199895,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/test_lossless.j2k",
+   "seconds": 0.059944899985566735,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/text_GBR.jp2",
+   "status": "declined",
+   "reason": "Unsupported: tile-part count differs from TNsot"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/tnsot_zero.jp2",
+   "seconds": 0.03214489994570613,
+   "status": "identical"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/tnsot_zero_missing_eoc.jp2",
+   "status": "declined",
+   "reason": "Unsupported: no EOC marker (truncated file?)"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/v4dwt_interleave_h.gsr105.j2k",
+   "status": "declined",
+   "reason": "Unsupported: fewer quantization exponents than bands"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/htj2k/Bretagne1_ht.j2k",
+   "status": "declined",
+   "reason": "Unsupported: Part 15 (HTJ2K) or Part 2 capabilities marker"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/htj2k/Bretagne1_ht_lossy.j2k",
+   "status": "declined",
+   "reason": "Unsupported: Part 15 (HTJ2K) or Part 2 capabilities marker"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/htj2k/byte.jph",
+   "status": "declined",
+   "reason": "Unsupported: Part 15 (HTJ2K) or Part 2 capabilities marker"
+  },
+  {
+   "set": "nonregression",
+   "file": "openjpeg-data/openjpeg-data-39524bd3a601d90ed8e0177559400d23945f96a9/input/nonregression/htj2k/byte_causal.jhc",
+   "status": "declined",
+   "reason": "Unsupported: Part 15 (HTJ2K) or Part 2 capabilities marker"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/CT1_J2KI.j2k",
+   "seconds": 0.023795400047674775,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/CT1_J2KR.j2k",
+   "seconds": 0.03283050004392862,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/CT2_J2KI.j2k",
+   "seconds": 0.007477900013327599,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/CT2_J2KR.j2k",
+   "seconds": 0.015912899980321527,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/MG1_J2KI.j2k",
+   "seconds": 0.23885429999791086,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/MG1_J2KR.j2k",
+   "seconds": 0.30439009983092546,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/MR1_J2KI.j2k",
+   "seconds": 0.008535700151696801,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/MR1_J2KR.j2k",
+   "seconds": 0.02402730006724596,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/MR2_J2KI.j2k",
+   "seconds": 0.03890409995801747,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/MR2_J2KR.j2k",
+   "seconds": 0.04992839996702969,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/MR3_J2KI.j2k",
+   "seconds": 0.007895199814811349,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/MR3_J2KR.j2k",
+   "seconds": 0.016910799778997898,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/MR4_J2KI.j2k",
+   "seconds": 0.02709270012564957,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/MR4_J2KR.j2k",
+   "seconds": 0.029574800049886107,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/NM1_J2KI.j2k",
+   "seconds": 0.02229949994944036,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/NM1_J2KR.j2k",
+   "seconds": 0.02896400005556643,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/RG1_J2KI.j2k",
+   "seconds": 0.08799819997511804,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/RG1_J2KR.j2k",
+   "seconds": 0.13929289998486638,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/RG2_J2KI.j2k",
+   "seconds": 0.08869329979643226,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/RG2_J2KR.j2k",
+   "seconds": 0.09502900019288063,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/RG3_J2KI.j2k",
+   "seconds": 0.07305099978111684,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/RG3_J2KR.j2k",
+   "seconds": 0.08061910001561046,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/SC1_J2KI.j2k",
+   "seconds": 0.1161599000915885,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/SC1_J2KR.j2k",
+   "seconds": 0.1318999999202788,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/US1_J2KI.j2k",
+   "seconds": 0.0436945001129061,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/US1_J2KR.j2k",
+   "seconds": 0.04852279997430742,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/VL1_J2KI.j2k",
+   "seconds": 0.045179500011727214,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/VL1_J2KR.j2k",
+   "seconds": 0.0483280997723341,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/VL2_J2KI.j2k",
+   "seconds": 0.023497800109907985,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/VL2_J2KR.j2k",
+   "seconds": 0.030136599903926253,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/VL3_J2KI.j2k",
+   "seconds": 0.023974200012162328,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/VL3_J2KR.j2k",
+   "seconds": 0.028714100131765008,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/VL4_J2KI.j2k",
+   "seconds": 0.21537089999765158,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/VL4_J2KR.j2k",
+   "seconds": 0.22320330003276467,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/VL5_J2KI.j2k",
+   "seconds": 0.3798046000301838,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/VL5_J2KR.j2k",
+   "seconds": 0.45317590003833175,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/VL6_J2KI.j2k",
+   "seconds": 0.02758320001885295,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/VL6_J2KR.j2k",
+   "seconds": 0.035121000139042735,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/XA1_J2KI.j2k",
+   "seconds": 0.04445719998329878,
+   "status": "identical"
+  },
+  {
+   "set": "medical",
+   "file": "nema-j2k/XA1_J2KR.j2k",
+   "seconds": 0.04758489993400872,
+   "status": "identical"
+  },
+  {
+   "set": "satellite",
+   "file": "sentinel2/T33UWP_20230711T094549_B01.jp2",
+   "seconds": 0.2210071999579668,
+   "status": "identical"
+  },
+  {
+   "set": "satellite",
+   "file": "sentinel2/T33UWP_20230711T094549_B02.jp2",
+   "seconds": 1.7312798001803458,
+   "status": "identical"
+  },
+  {
+   "set": "satellite",
+   "file": "sentinel2/T33UWP_20230711T094549_B05.jp2",
+   "seconds": 0.7486350999679416,
+   "status": "identical"
+  },
+  {
+   "set": "satellite",
+   "file": "sentinel2/T33UWP_20230711T094549_B08.jp2",
+   "seconds": 1.7217591998632997,
+   "status": "identical"
+  },
+  {
+   "set": "satellite",
+   "file": "sentinel2/T33UWP_20230711T094549_TCI.jp2",
+   "seconds": 5.751765500055626,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-offset/artificial.j2k",
+   "seconds": 0.17072540009394288,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-offset/deer.j2k",
+   "seconds": 0.1655962998047471,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-offset/spider_web.j2k",
+   "seconds": 0.15180039987899363,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-tiles-odd/artificial.j2k",
+   "seconds": 0.172644600039348,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-tiles-odd/deer.j2k",
+   "seconds": 0.22285959986038506,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-tiles-odd/spider_web.j2k",
+   "seconds": 0.153890399960801,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-tiles512/artificial.j2k",
+   "seconds": 0.17198890005238354,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-tiles512/deer.j2k",
+   "seconds": 0.16635619988664985,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-tiles512/spider_web.j2k",
+   "seconds": 0.14622039999812841,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-cprl/artificial.j2k",
+   "seconds": 0.1689449001569301,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-cprl/deer.j2k",
+   "seconds": 0.19526179996319115,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-cprl/spider_web.j2k",
+   "seconds": 0.15776269999332726,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-default/artificial.j2k",
+   "seconds": 0.1666502000298351,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-default/deer.j2k",
+   "seconds": 0.19268899993039668,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-default/spider_web.j2k",
+   "seconds": 0.14582940004765987,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-rlcp-layers/artificial.j2k",
+   "seconds": 0.16736650001257658,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-rlcp-layers/deer.j2k",
+   "seconds": 0.1961876000277698,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-rlcp-layers/spider_web.j2k",
+   "seconds": 0.15620479988865554,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-prec-rpcl/artificial.j2k",
+   "seconds": 0.17581989988684654,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-prec-rpcl/deer.j2k",
+   "seconds": 0.14065069984644651,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-prec-rpcl/spider_web.j2k",
+   "seconds": 0.1334975000936538,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-prec-pcrl/artificial.j2k",
+   "seconds": 0.17524729995056987,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-prec-pcrl/deer.j2k",
+   "seconds": 0.1630058998707682,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-prec-pcrl/spider_web.j2k",
+   "seconds": 0.14339439989998937,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-layers7/artificial.j2k",
+   "seconds": 0.17921030009165406,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-layers7/deer.j2k",
+   "seconds": 0.19517010007984936,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-layers7/spider_web.j2k",
+   "seconds": 0.1447187999729067,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-cb16/artificial.j2k",
+   "seconds": 0.17355659999884665,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-cb16/deer.j2k",
+   "seconds": 0.14406189997680485,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-cb16/spider_web.j2k",
+   "seconds": 0.14458590000867844,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-cb256x16/artificial.j2k",
+   "seconds": 0.1639765000436455,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-cb256x16/deer.j2k",
+   "seconds": 0.2084480000194162,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-cb256x16/spider_web.j2k",
+   "seconds": 0.14663490001112223,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-cb4x4/artificial.j2k",
+   "seconds": 0.2057525001000613,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-cb4x4/deer.j2k",
+   "seconds": 0.14049170003272593,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-cb4x4/spider_web.j2k",
+   "seconds": 0.15030140010640025,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-cb1024x4/artificial.j2k",
+   "seconds": 0.07146900007501245,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-cb1024x4/deer.j2k",
+   "seconds": 0.06740629998967052,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-cb1024x4/spider_web.j2k",
+   "seconds": 0.05242340010590851,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M1-bypass/artificial.j2k",
+   "seconds": 0.17747210012748837,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M1-bypass/deer.j2k",
+   "seconds": 0.1910717999562621,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M1-bypass/spider_web.j2k",
+   "seconds": 0.1522497001569718,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M2-reset/artificial.j2k",
+   "seconds": 0.16728250007145107,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M2-reset/deer.j2k",
+   "seconds": 0.1917415999341756,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M2-reset/spider_web.j2k",
+   "seconds": 0.14607950020581484,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M4-termall/artificial.j2k",
+   "seconds": 0.16859140014275908,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M4-termall/deer.j2k",
+   "seconds": 0.20247239992022514,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M4-termall/spider_web.j2k",
+   "seconds": 0.16071119997650385,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M8-vsc/artificial.j2k",
+   "seconds": 0.17272010003216565,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M8-vsc/deer.j2k",
+   "seconds": 0.1945199000183493,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M8-vsc/spider_web.j2k",
+   "seconds": 0.1452261998783797,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M16-pterm/artificial.j2k",
+   "seconds": 0.1708494999911636,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M16-pterm/deer.j2k",
+   "seconds": 0.21360549982637167,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M16-pterm/spider_web.j2k",
+   "seconds": 0.14602960017509758,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M32-segsym/artificial.j2k",
+   "seconds": 0.16746989986859262,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M32-segsym/deer.j2k",
+   "seconds": 0.19359970022924244,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M32-segsym/spider_web.j2k",
+   "seconds": 0.14467389998026192,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M5-bypass-termall/artificial.j2k",
+   "seconds": 0.16730810003355145,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M5-bypass-termall/deer.j2k",
+   "seconds": 0.2039375000167638,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M5-bypass-termall/spider_web.j2k",
+   "seconds": 0.15066869999282062,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M63-all/artificial.j2k",
+   "seconds": 0.1683546998538077,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M63-all/deer.j2k",
+   "seconds": 0.19217049982398748,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-M63-all/spider_web.j2k",
+   "seconds": 0.1453265999443829,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-n1/artificial.j2k",
+   "seconds": 0.19213719991967082,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-n1/deer.j2k",
+   "seconds": 0.1751684001646936,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-n1/spider_web.j2k",
+   "seconds": 0.20031090010888875,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-n2/artificial.j2k",
+   "seconds": 0.16796200000680983,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-n2/deer.j2k",
+   "seconds": 0.1978581000585109,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-n2/spider_web.j2k",
+   "seconds": 0.15570129989646375,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-n9/artificial.j2k",
+   "seconds": 0.168559999903664,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-n9/deer.j2k",
+   "seconds": 0.19481560005806386,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-n9/spider_web.j2k",
+   "seconds": 0.16002109996043146,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-nomct/artificial.j2k",
+   "seconds": 0.17056320002302527,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-nomct/deer.j2k",
+   "seconds": 0.19252000004053116,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-nomct/spider_web.j2k",
+   "seconds": 0.15105640003457665,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-sop-eph/artificial.j2k",
+   "seconds": 0.17182540008798242,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-sop-eph/deer.j2k",
+   "seconds": 0.19509100005961955,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-sop-eph/spider_web.j2k",
+   "seconds": 0.15175299998372793,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-plt-tlm/artificial.j2k",
+   "seconds": 0.14962940011173487,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-plt-tlm/deer.j2k",
+   "seconds": 0.1917622999753803,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-plt-tlm/spider_web.j2k",
+   "seconds": 0.14564900007098913,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-roi/artificial.j2k",
+   "seconds": 0.17309739999473095,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-roi/deer.j2k",
+   "seconds": 0.19168030004948378,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-roi/spider_web.j2k",
+   "seconds": 0.1432741000317037,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-trunc-r20/artificial.j2k",
+   "seconds": 0.13893320015631616,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-trunc-r20/deer.j2k",
+   "seconds": 0.1315741001162678,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-trunc-r20/spider_web.j2k",
+   "seconds": 0.12540070014074445,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-trunc-layers/artificial.j2k",
+   "seconds": 0.15236460021696985,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-trunc-layers/deer.j2k",
+   "seconds": 0.13865839992649853,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-trunc-layers/spider_web.j2k",
+   "seconds": 0.1289949999190867,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-gray8/artificial.j2k",
+   "seconds": 0.0743926998693496,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-gray8/deer.j2k",
+   "seconds": 0.06947019998915493,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-gray8/spider_web.j2k",
+   "seconds": 0.05491109983995557,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-gray12/artificial.j2k",
+   "seconds": 0.08682959992438555,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-gray12/deer.j2k",
+   "seconds": 0.09639959991909564,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-gray12/spider_web.j2k",
+   "seconds": 0.08149440004490316,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-gray16/artificial.j2k",
+   "seconds": 0.10474970005452633,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-gray16/deer.j2k",
+   "seconds": 0.11844160011969507,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-gray16/spider_web.j2k",
+   "seconds": 0.10455709998495877,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-gray16-tiles/artificial.j2k",
+   "seconds": 0.08904579980298877,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-gray16-tiles/deer.j2k",
+   "seconds": 0.0796314999461174,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-gray16-tiles/spider_web.j2k",
+   "seconds": 0.06900979997590184,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-rgb12/artificial.j2k",
+   "seconds": 0.21059729997068644,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-rgb12/deer.j2k",
+   "seconds": 0.19745430001057684,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-rgb12/spider_web.j2k",
+   "seconds": 0.19722649990580976,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-rgb16/artificial.j2k",
+   "seconds": 0.23973129992373288,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-rgb16/deer.j2k",
+   "seconds": 0.22414649999700487,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-rgb16/spider_web.j2k",
+   "seconds": 0.21407620003446937,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-signed16/artificial.j2k",
+   "seconds": 0.10185680002905428,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-signed16/deer.j2k",
+   "seconds": 0.11833940003998578,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-signed16/spider_web.j2k",
+   "seconds": 0.10400739987380803,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-ga8/artificial.j2k",
+   "seconds": 0.1277663998771459,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-ga8/deer.j2k",
+   "seconds": 0.12788769998587668,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-ga8/spider_web.j2k",
+   "seconds": 0.10080299992114305,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-rgba8/artificial.j2k",
+   "seconds": 0.21657439996488392,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-rgba8/deer.j2k",
+   "seconds": 0.20746219996362925,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-rgba8/spider_web.j2k",
+   "seconds": 0.19515389995649457,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-c5/artificial.j2k",
+   "seconds": 0.2834240000229329,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-c5/deer.j2k",
+   "seconds": 0.2569870001170784,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-c5/spider_web.j2k",
+   "seconds": 0.22952180006541312,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-yuv420/artificial.j2k",
+   "seconds": 0.101620800094679,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-yuv420/deer.j2k",
+   "seconds": 0.10005799983628094,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-yuv420/spider_web.j2k",
+   "seconds": 0.07855510013177991,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-yuv422-tiles/artificial.j2k",
+   "seconds": 0.15115500008687377,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-yuv422-tiles/deer.j2k",
+   "seconds": 0.12880720011889935,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/L-yuv422-tiles/spider_web.j2k",
+   "seconds": 0.11380349984392524,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-default/artificial.j2k",
+   "seconds": 0.1604059999808669,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-default/deer.j2k",
+   "seconds": 0.1285296999849379,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-default/spider_web.j2k",
+   "seconds": 0.1344468998722732,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-q40/artificial.j2k",
+   "seconds": 0.12633990007452667,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-q40/deer.j2k",
+   "seconds": 0.16435069986619055,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-q40/spider_web.j2k",
+   "seconds": 0.123190299840644,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-layers/artificial.j2k",
+   "seconds": 0.16834910004399717,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-layers/deer.j2k",
+   "seconds": 0.13100740010850132,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-layers/spider_web.j2k",
+   "seconds": 0.13495239987969398,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-tiles-prec/artificial.j2k",
+   "seconds": 0.16463820007629693,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-tiles-prec/deer.j2k",
+   "seconds": 0.12640300020575523,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-tiles-prec/spider_web.j2k",
+   "seconds": 0.13492669980041683,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-gray16/artificial.j2k",
+   "seconds": 0.08846630016341805,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-gray16/deer.j2k",
+   "seconds": 0.057721100049093366,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-gray16/spider_web.j2k",
+   "seconds": 0.06351100001484156,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-nomct/artificial.j2k",
+   "seconds": 0.17246629996225238,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-nomct/deer.j2k",
+   "seconds": 0.1315229998435825,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-nomct/spider_web.j2k",
+   "seconds": 0.13446280010975897,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-M63/artificial.j2k",
+   "seconds": 0.15878150006756186,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-M63/deer.j2k",
+   "seconds": 0.13018370000645518,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y-M63/spider_web.j2k",
+   "seconds": 0.133183800149709,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M1-bypass/artificial.j2k",
+   "seconds": 0.15751460008323193,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M1-bypass/deer.j2k",
+   "seconds": 0.12903110007755458,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M1-bypass/spider_web.j2k",
+   "seconds": 0.14301760005764663,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M16-pterm/artificial.j2k",
+   "seconds": 0.15967069985345006,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M16-pterm/deer.j2k",
+   "seconds": 0.1311367000453174,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M16-pterm/spider_web.j2k",
+   "seconds": 0.13447719998657703,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M2-reset/artificial.j2k",
+   "seconds": 0.1671525000128895,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M2-reset/deer.j2k",
+   "seconds": 0.12862570001743734,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M2-reset/spider_web.j2k",
+   "seconds": 0.13468599994666874,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M32-segsym/artificial.j2k",
+   "seconds": 0.16699859988875687,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M32-segsym/deer.j2k",
+   "seconds": 0.13294070004485548,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M32-segsym/spider_web.j2k",
+   "seconds": 0.13343659997917712,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M4-termall/artificial.j2k",
+   "seconds": 0.16608970006927848,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M4-termall/deer.j2k",
+   "seconds": 0.13212800002656877,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M4-termall/spider_web.j2k",
+   "seconds": 0.14367359993048012,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M5-bypass-termall/artificial.j2k",
+   "seconds": 0.15973010007292032,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M5-bypass-termall/deer.j2k",
+   "seconds": 0.12895200005732477,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M5-bypass-termall/spider_web.j2k",
+   "seconds": 0.16006889985874295,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M63-all/artificial.j2k",
+   "seconds": 0.13932590000331402,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M63-all/deer.j2k",
+   "seconds": 0.13317080005072057,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M63-all/spider_web.j2k",
+   "seconds": 0.1341478000395,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M8-vsc/artificial.j2k",
+   "seconds": 0.16001520003192127,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M8-vsc/deer.j2k",
+   "seconds": 0.13392540020868182,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-M8-vsc/spider_web.j2k",
+   "seconds": 0.13458199985325336,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-c5/artificial.j2k",
+   "seconds": 0.2619688999839127,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-c5/deer.j2k",
+   "seconds": 0.21149419993162155,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-c5/spider_web.j2k",
+   "seconds": 0.21162830013781786,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-cb1024x4/artificial.j2k",
+   "seconds": 0.06531349988654256,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-cb1024x4/deer.j2k",
+   "seconds": 0.04621229995973408,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-cb1024x4/spider_web.j2k",
+   "seconds": 0.046857699984684587,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-cb16/artificial.j2k",
+   "seconds": 0.1595538998953998,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-cb16/deer.j2k",
+   "seconds": 0.12409429997205734,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-cb16/spider_web.j2k",
+   "seconds": 0.12570620002225041,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-cb256x16/artificial.j2k",
+   "seconds": 0.18557460000738502,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-cb256x16/deer.j2k",
+   "seconds": 0.13184429984539747,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-cb256x16/spider_web.j2k",
+   "seconds": 0.1373207001015544,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-cb4x4/artificial.j2k",
+   "seconds": 0.18608950008638203,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-cb4x4/deer.j2k",
+   "seconds": 0.07230420014820993,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-cb4x4/spider_web.j2k",
+   "seconds": 0.07097100000828505,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-cprl/artificial.j2k",
+   "seconds": 0.17695640004239976,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-cprl/deer.j2k",
+   "seconds": 0.1389020001515746,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-cprl/spider_web.j2k",
+   "seconds": 0.16511860000900924,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-default/artificial.j2k",
+   "seconds": 0.15000490006059408,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-default/deer.j2k",
+   "seconds": 0.13894229987636209,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-default/spider_web.j2k",
+   "seconds": 0.14479539985768497,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-ga8/artificial.j2k",
+   "seconds": 0.12402250012382865,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-ga8/deer.j2k",
+   "seconds": 0.09683379996567965,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-ga8/spider_web.j2k",
+   "seconds": 0.10331119992770255,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-gray12/artificial.j2k",
+   "seconds": 0.08038750011473894,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-gray12/deer.j2k",
+   "seconds": 0.06500539998523891,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-gray12/spider_web.j2k",
+   "seconds": 0.0629943001549691,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-gray16/artificial.j2k",
+   "seconds": 0.07177720009349287,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-gray16/deer.j2k",
+   "seconds": 0.06844659987837076,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-gray16/spider_web.j2k",
+   "seconds": 0.06351049989461899,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-gray16-tiles/artificial.j2k",
+   "seconds": 0.0797939000185579,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-gray16-tiles/deer.j2k",
+   "seconds": 0.05249879998154938,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-gray16-tiles/spider_web.j2k",
+   "seconds": 0.05401080008596182,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-gray8/artificial.j2k",
+   "seconds": 0.08084789989516139,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-gray8/deer.j2k",
+   "seconds": 0.05725819990038872,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-gray8/spider_web.j2k",
+   "seconds": 0.05930389999412,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-layers7/artificial.j2k",
+   "seconds": 0.2091375000309199,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-layers7/deer.j2k",
+   "seconds": 0.22131559997797012,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-layers7/spider_web.j2k",
+   "seconds": 0.1531976000405848,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-n1/artificial.j2k",
+   "seconds": 0.17876609996892512,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-n1/deer.j2k",
+   "seconds": 0.1349206999875605,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-n1/spider_web.j2k",
+   "seconds": 0.1483561999630183,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-n2/artificial.j2k",
+   "seconds": 0.16357899992726743,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-n2/deer.j2k",
+   "seconds": 0.1378919999115169,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-n2/spider_web.j2k",
+   "seconds": 0.13878690009005368,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-n9/artificial.j2k",
+   "seconds": 0.16787509992718697,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-n9/deer.j2k",
+   "seconds": 0.14642250002361834,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-n9/spider_web.j2k",
+   "seconds": 0.1403475000988692,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-nomct/artificial.j2k",
+   "seconds": 0.14019130007363856,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-nomct/deer.j2k",
+   "seconds": 0.1299529999960214,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-nomct/spider_web.j2k",
+   "seconds": 0.14790849993005395,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-offset/artificial.j2k",
+   "seconds": 0.1684882000554353,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-offset/deer.j2k",
+   "seconds": 0.1317131998948753,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-offset/spider_web.j2k",
+   "seconds": 0.13965900009498,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-plt-tlm/artificial.j2k",
+   "seconds": 0.15360939991660416,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-plt-tlm/deer.j2k",
+   "seconds": 0.13288739998824894,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-plt-tlm/spider_web.j2k",
+   "seconds": 0.13743429980240762,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-prec-pcrl/artificial.j2k",
+   "seconds": 0.1721854000352323,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-prec-pcrl/deer.j2k",
+   "seconds": 0.1257937999907881,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-prec-pcrl/spider_web.j2k",
+   "seconds": 0.13315150002017617,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-prec-rpcl/artificial.j2k",
+   "seconds": 0.1684386997949332,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-prec-rpcl/deer.j2k",
+   "seconds": 0.13127820007503033,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-prec-rpcl/spider_web.j2k",
+   "seconds": 0.1386148000601679,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-rgb12/artificial.j2k",
+   "seconds": 0.17185329995118082,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-rgb12/deer.j2k",
+   "seconds": 0.14537600008770823,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-rgb12/spider_web.j2k",
+   "seconds": 0.14349140017293394,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-rgb16/artificial.j2k",
+   "seconds": 0.17749340017326176,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-rgb16/deer.j2k",
+   "seconds": 0.14498129999265075,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-rgb16/spider_web.j2k",
+   "seconds": 0.15289970021694899,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-rgba8/artificial.j2k",
+   "seconds": 0.22151409997604787,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-rgba8/deer.j2k",
+   "seconds": 0.17654290003702044,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-rgba8/spider_web.j2k",
+   "seconds": 0.175164699787274,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-rlcp-layers/artificial.j2k",
+   "seconds": 0.17994280019775033,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-rlcp-layers/deer.j2k",
+   "seconds": 0.20729769999161363,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-rlcp-layers/spider_web.j2k",
+   "seconds": 0.1422383999451995,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-roi/artificial.j2k",
+   "seconds": 0.17806819989345968,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-roi/deer.j2k",
+   "seconds": 0.12983099999837577,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-roi/spider_web.j2k",
+   "seconds": 0.13183430000208318,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-signed16/artificial.j2k",
+   "seconds": 0.0795030000153929,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-signed16/deer.j2k",
+   "seconds": 0.05533560016192496,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-signed16/spider_web.j2k",
+   "seconds": 0.05899149994365871,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-sop-eph/artificial.j2k",
+   "seconds": 0.16314440011046827,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-sop-eph/deer.j2k",
+   "seconds": 0.12887219991534948,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-sop-eph/spider_web.j2k",
+   "seconds": 0.13505430007353425,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-tiles-odd/artificial.j2k",
+   "seconds": 0.20370179996825755,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-tiles-odd/deer.j2k",
+   "seconds": 0.13087989995256066,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-tiles-odd/spider_web.j2k",
+   "seconds": 0.1355979999061674,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-tiles512/artificial.j2k",
+   "seconds": 0.1633488000370562,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-tiles512/deer.j2k",
+   "seconds": 0.1316558001562953,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-tiles512/spider_web.j2k",
+   "seconds": 0.13836869993247092,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-yuv420/artificial.j2k",
+   "seconds": 0.10334870009683073,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-yuv420/deer.j2k",
+   "seconds": 0.07587449997663498,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-yuv420/spider_web.j2k",
+   "seconds": 0.08623610017821193,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-yuv422-tiles/artificial.j2k",
+   "seconds": 0.13756430009379983,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-yuv422-tiles/deer.j2k",
+   "seconds": 0.0944586000405252,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/matrix/Y9-yuv422-tiles/spider_web.j2k",
+   "seconds": 0.09833689988590777,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-default/129x64.j2k",
+   "seconds": 0.031234099995344877,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-default/13x1.j2k",
+   "seconds": 0.014633000129833817,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-default/1x1.j2k",
+   "seconds": 0.014953000005334616,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-default/1x17.j2k",
+   "seconds": 0.015612299786880612,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-default/257x255.j2k",
+   "seconds": 0.037169900024309754,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-default/33x65.j2k",
+   "seconds": 0.025097299832850695,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-default/3x5.j2k",
+   "seconds": 0.0162819002289325,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-tiles-odd/129x64.j2k",
+   "seconds": 0.05387610010802746,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-tiles-odd/13x1.j2k",
+   "seconds": 0.014498100150376558,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-tiles-odd/1x1.j2k",
+   "seconds": 0.015168299898505211,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-tiles-odd/1x17.j2k",
+   "seconds": 0.01574489986523986,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-tiles-odd/257x255.j2k",
+   "seconds": 0.18160309991799295,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-tiles-odd/33x65.j2k",
+   "seconds": 0.026853999821469188,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-tiles-odd/3x5.j2k",
+   "seconds": 0.017619799822568893,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-n9/129x64.j2k",
+   "seconds": 0.030815500067546964,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-n9/13x1.j2k",
+   "seconds": 0.0015630999114364386,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-n9/1x1.j2k",
+   "seconds": 0.0015547999646514654,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-n9/1x17.j2k",
+   "seconds": 0.0018843999132514,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-n9/257x255.j2k",
+   "seconds": 0.04073150013573468,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-n9/33x65.j2k",
+   "seconds": 0.0036168000660836697,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-n9/3x5.j2k",
+   "seconds": 0.001922599971294403,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/Y-default/129x64.j2k",
+   "seconds": 0.029649500036612153,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/Y-default/13x1.j2k",
+   "seconds": 0.016624599928036332,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/Y-default/1x1.j2k",
+   "seconds": 0.014087799936532974,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/Y-default/1x17.j2k",
+   "seconds": 0.013094000052660704,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/Y-default/257x255.j2k",
+   "seconds": 0.02908730017952621,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/Y-default/33x65.j2k",
+   "seconds": 0.024684199830517173,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/Y-default/3x5.j2k",
+   "seconds": 0.017446600133553147,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-cb4x4/129x64.j2k",
+   "seconds": 0.020260300021618605,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-cb4x4/13x1.j2k",
+   "seconds": 0.015620500082150102,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-cb4x4/1x1.j2k",
+   "seconds": 0.01318640005774796,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-cb4x4/1x17.j2k",
+   "seconds": 0.013785700080916286,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-cb4x4/257x255.j2k",
+   "seconds": 0.023518200032413006,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-cb4x4/33x65.j2k",
+   "seconds": 0.01999399997293949,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-cb4x4/3x5.j2k",
+   "seconds": 0.018452800111845136,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-M63-all/129x64.j2k",
+   "seconds": 0.030923000071197748,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-M63-all/13x1.j2k",
+   "seconds": 0.01427990011870861,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-M63-all/1x1.j2k",
+   "seconds": 0.030159099958837032,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-M63-all/1x17.j2k",
+   "seconds": 0.01538189989514649,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-M63-all/257x255.j2k",
+   "seconds": 0.034223799826577306,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-M63-all/33x65.j2k",
+   "seconds": 0.02529120002873242,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/tiny/L-M63-all/3x5.j2k",
+   "seconds": 0.01621909998357296,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-rgb8/artificial.j2k",
+   "seconds": 0.29583720001392066,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-rgb8/big_building.j2k",
+   "seconds": 1.5967971000354737,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-rgb8/big_tree.j2k",
+   "seconds": 1.147044099867344,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-rgb8/bridge.j2k",
+   "seconds": 0.537000099895522,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-rgb8/cathedral.j2k",
+   "seconds": 0.3051314998883754,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-rgb8/deer.j2k",
+   "seconds": 0.5197028000839055,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-rgb8/fireworks.j2k",
+   "seconds": 0.34927070001140237,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-rgb8/flower_foveon.j2k",
+   "seconds": 0.18459490011446178,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-rgb8/hdr.j2k",
+   "seconds": 0.27393139991909266,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-rgb8/leaves_iso_1600.j2k",
+   "seconds": 0.33665050007402897,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-rgb8/leaves_iso_200.j2k",
+   "seconds": 0.2822346000466496,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-rgb8/nightshot_iso_100.j2k",
+   "seconds": 0.318358400138095,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-rgb8/nightshot_iso_1600.j2k",
+   "seconds": 0.37683139997534454,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-rgb8/spider_web.j2k",
+   "seconds": 0.5302331999409944,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-Y-rgb8/artificial.j2k",
+   "seconds": 0.2851116000674665,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-Y-rgb8/big_building.j2k",
+   "seconds": 1.537189699942246,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-Y-rgb8/big_tree.j2k",
+   "seconds": 1.068043600069359,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-Y-rgb8/bridge.j2k",
+   "seconds": 0.45490019978024065,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-Y-rgb8/cathedral.j2k",
+   "seconds": 0.27396140014752746,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-Y-rgb8/deer.j2k",
+   "seconds": 0.44255639985203743,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-Y-rgb8/fireworks.j2k",
+   "seconds": 0.3218362999614328,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-Y-rgb8/flower_foveon.j2k",
+   "seconds": 0.17271200008690357,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-Y-rgb8/hdr.j2k",
+   "seconds": 0.25547750014811754,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-Y-rgb8/leaves_iso_1600.j2k",
+   "seconds": 0.2806667999830097,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-Y-rgb8/leaves_iso_200.j2k",
+   "seconds": 0.24149409984238446,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-Y-rgb8/nightshot_iso_100.j2k",
+   "seconds": 0.30491099995560944,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-Y-rgb8/nightshot_iso_1600.j2k",
+   "seconds": 0.28629070008173585,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-Y-rgb8/spider_web.j2k",
+   "seconds": 0.514808899955824,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-gray16/artificial.j2k",
+   "seconds": 0.17805490014143288,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-gray16/big_building.j2k",
+   "seconds": 0.7158462000079453,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-gray16/big_tree.j2k",
+   "seconds": 0.5487061999738216,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-gray16/bridge.j2k",
+   "seconds": 0.27779030008241534,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-gray16/cathedral.j2k",
+   "seconds": 0.18910309998318553,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-gray16/deer.j2k",
+   "seconds": 0.2651839000172913,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-gray16/fireworks.j2k",
+   "seconds": 0.20238330005668104,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-gray16/flower_foveon.j2k",
+   "seconds": 0.12283510016277432,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-gray16/hdr.j2k",
+   "seconds": 0.16553370002657175,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-gray16/leaves_iso_1600.j2k",
+   "seconds": 0.1906438001897186,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-gray16/leaves_iso_200.j2k",
+   "seconds": 0.17303860001266003,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-gray16/nightshot_iso_100.j2k",
+   "seconds": 0.18601600010879338,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-gray16/nightshot_iso_1600.j2k",
+   "seconds": 0.18773020012304187,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/ladder/ladder-L-gray16/spider_web.j2k",
+   "seconds": 0.2739816999528557,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/Y-rgb8/0.0625MP.j2k",
+   "seconds": 0.028777800034731627,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/Y-rgb8/0.125MP.j2k",
+   "seconds": 0.031813599867746234,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/Y-rgb8/0.25MP.j2k",
+   "seconds": 0.036174300126731396,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/Y-rgb8/0.5MP.j2k",
+   "seconds": 0.05050010001286864,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/Y-rgb8/16MP.j2k",
+   "seconds": 0.6606368999928236,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/Y-rgb8/1MP.j2k",
+   "seconds": 0.06866179988719523,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/Y-rgb8/2MP.j2k",
+   "seconds": 0.11025799997150898,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/Y-rgb8/4MP.j2k",
+   "seconds": 0.1852863000240177,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/Y-rgb8/8MP.j2k",
+   "seconds": 0.35804000007919967,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/L-rgb8/0.0625MP.j2k",
+   "seconds": 0.03520760009996593,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/L-rgb8/0.125MP.j2k",
+   "seconds": 0.039670499972999096,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/L-rgb8/0.25MP.j2k",
+   "seconds": 0.04617250012233853,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/L-rgb8/0.5MP.j2k",
+   "seconds": 0.057908200193196535,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/L-rgb8/16MP.j2k",
+   "seconds": 0.6989561000373214,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/L-rgb8/1MP.j2k",
+   "seconds": 0.08243399998173118,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/L-rgb8/2MP.j2k",
+   "seconds": 0.15049519995227456,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/L-rgb8/4MP.j2k",
+   "seconds": 0.21960809989832342,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/sizes/L-rgb8/8MP.j2k",
+   "seconds": 0.40388139989227057,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/00.j2k",
+   "seconds": 0.008540800074115396,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/01.j2k",
+   "seconds": 0.013624700019136071,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/02.j2k",
+   "seconds": 0.012269299943000078,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/03.j2k",
+   "seconds": 0.01326490007340908,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/04.j2k",
+   "seconds": 0.011737599968910217,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/05.j2k",
+   "seconds": 0.014622699934989214,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/06.j2k",
+   "seconds": 0.011932099936529994,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/07.j2k",
+   "seconds": 0.009447799995541573,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/08.j2k",
+   "seconds": 0.010553200030699372,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/09.j2k",
+   "seconds": 0.012729600071907043,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/10.j2k",
+   "seconds": 0.012555099790915847,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/11.j2k",
+   "seconds": 0.012175400042906404,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/12.j2k",
+   "seconds": 0.013112599961459637,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/13.j2k",
+   "seconds": 0.010444100014865398,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/14.j2k",
+   "seconds": 0.004489999962970614,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/15.j2k",
+   "seconds": 0.011035799980163574,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/16.j2k",
+   "seconds": 0.013151600025594234,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/17.j2k",
+   "seconds": 0.01126469997689128,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/18.j2k",
+   "seconds": 0.01175810000859201,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/19.j2k",
+   "seconds": 0.01496870000846684,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/20.j2k",
+   "seconds": 0.007154199993237853,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/21.j2k",
+   "seconds": 0.007904999889433384,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/22.j2k",
+   "seconds": 0.008327499963343143,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/23.j2k",
+   "seconds": 0.013476199936121702,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/24.j2k",
+   "seconds": 0.012294800020754337,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/25.j2k",
+   "seconds": 0.009650900028645992,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/26.j2k",
+   "seconds": 0.013303299900144339,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/27.j2k",
+   "seconds": 0.008696299977600574,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/28.j2k",
+   "seconds": 0.00927640008740127,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/29.j2k",
+   "seconds": 0.010896700201556087,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/30.j2k",
+   "seconds": 0.013792100129649043,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/31.j2k",
+   "seconds": 0.013004299951717257,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/32.j2k",
+   "seconds": 0.012552300002425909,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/33.j2k",
+   "seconds": 0.015252199955284595,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/34.j2k",
+   "seconds": 0.006397400051355362,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/35.j2k",
+   "seconds": 0.007641300093382597,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/36.j2k",
+   "seconds": 0.010616099927574396,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/37.j2k",
+   "seconds": 0.012438399950042367,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/38.j2k",
+   "seconds": 0.011009000008925796,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/39.j2k",
+   "seconds": 0.010139700025320053,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/40.j2k",
+   "seconds": 0.012227300088852644,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/41.j2k",
+   "seconds": 0.007848300039768219,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/42.j2k",
+   "seconds": 0.004690899979323149,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/43.j2k",
+   "seconds": 0.011866599787026644,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/44.j2k",
+   "seconds": 0.01314950012601912,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/45.j2k",
+   "seconds": 0.0125386998988688,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/46.j2k",
+   "seconds": 0.010735699906945229,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/47.j2k",
+   "seconds": 0.015016399789601564,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/48.j2k",
+   "seconds": 0.008729900000616908,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/49.j2k",
+   "seconds": 0.007614499889314175,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/50.j2k",
+   "seconds": 0.008287600008770823,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/51.j2k",
+   "seconds": 0.012686599977314472,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/52.j2k",
+   "seconds": 0.012203600024804473,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/53.j2k",
+   "seconds": 0.00965969986282289,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/54.j2k",
+   "seconds": 0.013381799915805459,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/55.j2k",
+   "seconds": 0.007891800021752715,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/56.j2k",
+   "seconds": 0.009743800153955817,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/57.j2k",
+   "seconds": 0.009935500100255013,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/58.j2k",
+   "seconds": 0.012993100099265575,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/59.j2k",
+   "seconds": 0.01083649997599423,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/60.j2k",
+   "seconds": 0.011235999874770641,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/61.j2k",
+   "seconds": 0.01509310002438724,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/62.j2k",
+   "seconds": 0.004798799986019731,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.0625MP/63.j2k",
+   "seconds": 0.007879799930378795,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/00.j2k",
+   "seconds": 0.015884999884292483,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/01.j2k",
+   "seconds": 0.02394400001503527,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/02.j2k",
+   "seconds": 0.023800400085747242,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/03.j2k",
+   "seconds": 0.02596680005080998,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/04.j2k",
+   "seconds": 0.021854099817574024,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/05.j2k",
+   "seconds": 0.027038899948820472,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/06.j2k",
+   "seconds": 0.0251651001162827,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/07.j2k",
+   "seconds": 0.020892800064757466,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/08.j2k",
+   "seconds": 0.0241845001000911,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/09.j2k",
+   "seconds": 0.02580009982921183,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/10.j2k",
+   "seconds": 0.025222099851816893,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/11.j2k",
+   "seconds": 0.02223620004951954,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/12.j2k",
+   "seconds": 0.02451429981738329,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/13.j2k",
+   "seconds": 0.02182710007764399,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/14.j2k",
+   "seconds": 0.010556799825280905,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/15.j2k",
+   "seconds": 0.02577559999190271,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/16.j2k",
+   "seconds": 0.02528659999370575,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/17.j2k",
+   "seconds": 0.02238669991493225,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/18.j2k",
+   "seconds": 0.023214900167658925,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/19.j2k",
+   "seconds": 0.026653200155124068,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/20.j2k",
+   "seconds": 0.014879300026223063,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/21.j2k",
+   "seconds": 0.020852499874308705,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/22.j2k",
+   "seconds": 0.021416200092062354,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/23.j2k",
+   "seconds": 0.025226199999451637,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/24.j2k",
+   "seconds": 0.024906199891120195,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/25.j2k",
+   "seconds": 0.021377400029450655,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/26.j2k",
+   "seconds": 0.024127000011503696,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/27.j2k",
+   "seconds": 0.020926800090819597,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/28.j2k",
+   "seconds": 0.02101509994827211,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/29.j2k",
+   "seconds": 0.024506699992343783,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/30.j2k",
+   "seconds": 0.025491199921816587,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/31.j2k",
+   "seconds": 0.02526600006967783,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/32.j2k",
+   "seconds": 0.023694799980148673,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/33.j2k",
+   "seconds": 0.028647900093346834,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/34.j2k",
+   "seconds": 0.01249890006147325,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/35.j2k",
+   "seconds": 0.02047290001064539,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/36.j2k",
+   "seconds": 0.0236865000333637,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/37.j2k",
+   "seconds": 0.025289000011980534,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/38.j2k",
+   "seconds": 0.023527099983766675,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/39.j2k",
+   "seconds": 0.020931500010192394,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/40.j2k",
+   "seconds": 0.02240510005503893,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/41.j2k",
+   "seconds": 0.01865489990450442,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/42.j2k",
+   "seconds": 0.01374960015527904,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/43.j2k",
+   "seconds": 0.02397850016131997,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/44.j2k",
+   "seconds": 0.02535929996520281,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/45.j2k",
+   "seconds": 0.023627499816939235,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/46.j2k",
+   "seconds": 0.022111000027507544,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/47.j2k",
+   "seconds": 0.02665300015360117,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/48.j2k",
+   "seconds": 0.018354100175201893,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/49.j2k",
+   "seconds": 0.01970100007019937,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/50.j2k",
+   "seconds": 0.020559499971568584,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/51.j2k",
+   "seconds": 0.025739899836480618,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/52.j2k",
+   "seconds": 0.024570700014010072,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/53.j2k",
+   "seconds": 0.02037200005725026,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/54.j2k",
+   "seconds": 0.024322499986737967,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/55.j2k",
+   "seconds": 0.018580300034955144,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/56.j2k",
+   "seconds": 0.021020800108090043,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/57.j2k",
+   "seconds": 0.024473399855196476,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/58.j2k",
+   "seconds": 0.02525440021418035,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/59.j2k",
+   "seconds": 0.022306300001218915,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/60.j2k",
+   "seconds": 0.021469600033015013,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/61.j2k",
+   "seconds": 0.026625399943441153,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/62.j2k",
+   "seconds": 0.012722000014036894,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/0.25MP/63.j2k",
+   "seconds": 0.021773000014945865,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/00.j2k",
+   "seconds": 0.04944059997797012,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/01.j2k",
+   "seconds": 0.061038299929350615,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/02.j2k",
+   "seconds": 0.06036370014771819,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/03.j2k",
+   "seconds": 0.06443600007332861,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/04.j2k",
+   "seconds": 0.05902860010974109,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/05.j2k",
+   "seconds": 0.06628739996813238,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/06.j2k",
+   "seconds": 0.06453129998408258,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/07.j2k",
+   "seconds": 0.06433940003626049,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/08.j2k",
+   "seconds": 0.055041000014171004,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/09.j2k",
+   "seconds": 0.06476389989256859,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/10.j2k",
+   "seconds": 0.06157230003736913,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/11.j2k",
+   "seconds": 0.0558394999243319,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/12.j2k",
+   "seconds": 0.06347509985789657,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/13.j2k",
+   "seconds": 0.052170899929478765,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/14.j2k",
+   "seconds": 0.04473239998333156,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/15.j2k",
+   "seconds": 0.05634230002760887,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/16.j2k",
+   "seconds": 0.0635480999480933,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/17.j2k",
+   "seconds": 0.06123330001719296,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/18.j2k",
+   "seconds": 0.05752329993993044,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/19.j2k",
+   "seconds": 0.06755209993571043,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/20.j2k",
+   "seconds": 0.05190930003300309,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/21.j2k",
+   "seconds": 0.05230630002915859,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/22.j2k",
+   "seconds": 0.05117779993452132,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/23.j2k",
+   "seconds": 0.06392650003544986,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/24.j2k",
+   "seconds": 0.05837870016694069,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/25.j2k",
+   "seconds": 0.05403930018655956,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/26.j2k",
+   "seconds": 0.07152160000987351,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/27.j2k",
+   "seconds": 0.049708500038832426,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/28.j2k",
+   "seconds": 0.054620300186797976,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/29.j2k",
+   "seconds": 0.05400530016049743,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/30.j2k",
+   "seconds": 0.06041090004146099,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/31.j2k",
+   "seconds": 0.062279999954625964,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/32.j2k",
+   "seconds": 0.06012220005504787,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/33.j2k",
+   "seconds": 0.06510660005733371,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/34.j2k",
+   "seconds": 0.04732979997061193,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/35.j2k",
+   "seconds": 0.051015700213611126,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/36.j2k",
+   "seconds": 0.052385499933734536,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/37.j2k",
+   "seconds": 0.06338639999739826,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/38.j2k",
+   "seconds": 0.06178379990160465,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/39.j2k",
+   "seconds": 0.05472849984653294,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/40.j2k",
+   "seconds": 0.05813369993120432,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/41.j2k",
+   "seconds": 0.047624200116842985,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/42.j2k",
+   "seconds": 0.04976719990372658,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/43.j2k",
+   "seconds": 0.05645240005105734,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/44.j2k",
+   "seconds": 0.07118809991516173,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/45.j2k",
+   "seconds": 0.07782010012306273,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/46.j2k",
+   "seconds": 0.05915360013023019,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/47.j2k",
+   "seconds": 0.06739730015397072,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/48.j2k",
+   "seconds": 0.04811199987307191,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/49.j2k",
+   "seconds": 0.04861759999766946,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/50.j2k",
+   "seconds": 0.0502573000267148,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/51.j2k",
+   "seconds": 0.062356599839404225,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/52.j2k",
+   "seconds": 0.060536300064995885,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/53.j2k",
+   "seconds": 0.04928329982794821,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/54.j2k",
+   "seconds": 0.061670799972489476,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/55.j2k",
+   "seconds": 0.046541300136595964,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/56.j2k",
+   "seconds": 0.05417520017363131,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/57.j2k",
+   "seconds": 0.05358810001052916,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/58.j2k",
+   "seconds": 0.0651153998915106,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/59.j2k",
+   "seconds": 0.05950420000590384,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/60.j2k",
+   "seconds": 0.060653300024569035,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/61.j2k",
+   "seconds": 0.07036150014027953,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/62.j2k",
+   "seconds": 0.05696199997328222,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/1MP/63.j2k",
+   "seconds": 0.05881690001115203,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/00.j2k",
+   "seconds": 0.1868649001698941,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/01.j2k",
+   "seconds": 0.19927949993871152,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/02.j2k",
+   "seconds": 0.1963380000088364,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/03.j2k",
+   "seconds": 0.20055219996720552,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/04.j2k",
+   "seconds": 0.2130032000131905,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/05.j2k",
+   "seconds": 0.21171620022505522,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/06.j2k",
+   "seconds": 0.18524390016682446,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/07.j2k",
+   "seconds": 0.20623479993082583,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/08.j2k",
+   "seconds": 0.20668380009010434,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/09.j2k",
+   "seconds": 0.20036889985203743,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/10.j2k",
+   "seconds": 0.20212769997306168,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/11.j2k",
+   "seconds": 0.1847657999023795,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/12.j2k",
+   "seconds": 0.17797830002382398,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/13.j2k",
+   "seconds": 0.19273149990476668,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/14.j2k",
+   "seconds": 0.20915280003100634,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/15.j2k",
+   "seconds": 0.19982690014876425,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/16.j2k",
+   "seconds": 0.21335649979300797,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/17.j2k",
+   "seconds": 0.19027099991217256,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/18.j2k",
+   "seconds": 0.17940789996646345,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/19.j2k",
+   "seconds": 0.2093637001235038,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/20.j2k",
+   "seconds": 0.20163520006462932,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/21.j2k",
+   "seconds": 0.18174710008315742,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/22.j2k",
+   "seconds": 0.2101894998922944,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/23.j2k",
+   "seconds": 0.1816974999383092,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/24.j2k",
+   "seconds": 0.20437349984422326,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/25.j2k",
+   "seconds": 0.18882689997553825,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/26.j2k",
+   "seconds": 0.19857070012949407,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/27.j2k",
+   "seconds": 0.2051504000555724,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/28.j2k",
+   "seconds": 0.19911530008539557,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/29.j2k",
+   "seconds": 0.1996549000032246,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/30.j2k",
+   "seconds": 0.1860091001726687,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/31.j2k",
+   "seconds": 0.2040942998137325,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/32.j2k",
+   "seconds": 0.2049221999477595,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/33.j2k",
+   "seconds": 0.20157760009169579,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/34.j2k",
+   "seconds": 0.2023291999939829,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/35.j2k",
+   "seconds": 0.18430419987998903,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/36.j2k",
+   "seconds": 0.17433249996975064,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/37.j2k",
+   "seconds": 0.19579889997839928,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/38.j2k",
+   "seconds": 0.20312840002588928,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/39.j2k",
+   "seconds": 0.21057049999944866,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/40.j2k",
+   "seconds": 0.19874929985962808,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/41.j2k",
+   "seconds": 0.19128300016745925,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/42.j2k",
+   "seconds": 0.18029970000497997,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/43.j2k",
+   "seconds": 0.20262819994241,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/44.j2k",
+   "seconds": 0.22674760012887418,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/45.j2k",
+   "seconds": 0.18372540012933314,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/46.j2k",
+   "seconds": 0.193785100011155,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/47.j2k",
+   "seconds": 0.18010029988363385,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/48.j2k",
+   "seconds": 0.18644249998033047,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/49.j2k",
+   "seconds": 0.2038575999904424,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/50.j2k",
+   "seconds": 0.21109310002066195,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/51.j2k",
+   "seconds": 0.19921569991856813,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/52.j2k",
+   "seconds": 0.20171650010161102,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/53.j2k",
+   "seconds": 0.18884139996953309,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/54.j2k",
+   "seconds": 0.20056240004487336,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/55.j2k",
+   "seconds": 0.21538510010577738,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/56.j2k",
+   "seconds": 0.20067419996485114,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/57.j2k",
+   "seconds": 0.18750460003502667,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/58.j2k",
+   "seconds": 0.19970920006744564,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/59.j2k",
+   "seconds": 0.18641990004107356,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/60.j2k",
+   "seconds": 0.18062629993073642,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/61.j2k",
+   "seconds": 0.21398040000349283,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/62.j2k",
+   "seconds": 0.19622460007667542,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/L-rgb8/4MP/63.j2k",
+   "seconds": 0.20246330020017922,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/00.j2k",
+   "seconds": 0.008155700052157044,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/01.j2k",
+   "seconds": 0.0077101001515984535,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/02.j2k",
+   "seconds": 0.0075286999344825745,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/03.j2k",
+   "seconds": 0.007934699999168515,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/04.j2k",
+   "seconds": 0.006949299946427345,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/05.j2k",
+   "seconds": 0.0065784999169409275,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/06.j2k",
+   "seconds": 0.008165700128301978,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/07.j2k",
+   "seconds": 0.006636699894443154,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/08.j2k",
+   "seconds": 0.007300600176677108,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/09.j2k",
+   "seconds": 0.00820509996265173,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/10.j2k",
+   "seconds": 0.008318400010466576,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/11.j2k",
+   "seconds": 0.007838699966669083,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/12.j2k",
+   "seconds": 0.007635399932041764,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/13.j2k",
+   "seconds": 0.008395599899813533,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/14.j2k",
+   "seconds": 0.004699799930676818,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/15.j2k",
+   "seconds": 0.0077853999100625515,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/16.j2k",
+   "seconds": 0.006772200111299753,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/17.j2k",
+   "seconds": 0.007106299977749586,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/18.j2k",
+   "seconds": 0.0068552999291568995,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/19.j2k",
+   "seconds": 0.006446499843150377,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/20.j2k",
+   "seconds": 0.004531400045379996,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/21.j2k",
+   "seconds": 0.006004200084134936,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/22.j2k",
+   "seconds": 0.005048000020906329,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/23.j2k",
+   "seconds": 0.0071656000800430775,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/24.j2k",
+   "seconds": 0.007790799951180816,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/25.j2k",
+   "seconds": 0.006118299905210733,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/26.j2k",
+   "seconds": 0.006563499802723527,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/27.j2k",
+   "seconds": 0.008081000065430999,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/28.j2k",
+   "seconds": 0.006648499984294176,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/29.j2k",
+   "seconds": 0.006416199961677194,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/30.j2k",
+   "seconds": 0.007245700107887387,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/31.j2k",
+   "seconds": 0.007366999983787537,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/32.j2k",
+   "seconds": 0.006886500166729093,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/33.j2k",
+   "seconds": 0.006188099971041083,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/34.j2k",
+   "seconds": 0.0046276000794023275,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/35.j2k",
+   "seconds": 0.006207100115716457,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/36.j2k",
+   "seconds": 0.007172000128775835,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/37.j2k",
+   "seconds": 0.007377200061455369,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/38.j2k",
+   "seconds": 0.007886500097811222,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/39.j2k",
+   "seconds": 0.007882800186052918,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/40.j2k",
+   "seconds": 0.007232500007376075,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/41.j2k",
+   "seconds": 0.007468599826097488,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/42.j2k",
+   "seconds": 0.005044999998062849,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/43.j2k",
+   "seconds": 0.008379800012335181,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/44.j2k",
+   "seconds": 0.0069899000227451324,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/45.j2k",
+   "seconds": 0.007098300149664283,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/46.j2k",
+   "seconds": 0.007488100090995431,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/47.j2k",
+   "seconds": 0.0060998001135885715,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/48.j2k",
+   "seconds": 0.006603999994695187,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/49.j2k",
+   "seconds": 0.005372099811211228,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/50.j2k",
+   "seconds": 0.005010399967432022,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/51.j2k",
+   "seconds": 0.007462100125849247,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/52.j2k",
+   "seconds": 0.00783050013706088,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/53.j2k",
+   "seconds": 0.006793800042942166,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/54.j2k",
+   "seconds": 0.006394800031557679,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/55.j2k",
+   "seconds": 0.00717550003901124,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/56.j2k",
+   "seconds": 0.007708200020715594,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/57.j2k",
+   "seconds": 0.007799400016665459,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/58.j2k",
+   "seconds": 0.007075299974530935,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/59.j2k",
+   "seconds": 0.007012200076133013,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/60.j2k",
+   "seconds": 0.006351599935442209,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/61.j2k",
+   "seconds": 0.0060541999991983175,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/62.j2k",
+   "seconds": 0.0043287998996675014,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.0625MP/63.j2k",
+   "seconds": 0.0064039998687803745,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/00.j2k",
+   "seconds": 0.014806900173425674,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/01.j2k",
+   "seconds": 0.014114100020378828,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/02.j2k",
+   "seconds": 0.015107900137081742,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/03.j2k",
+   "seconds": 0.01657739980146289,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/04.j2k",
+   "seconds": 0.01454479992389679,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/05.j2k",
+   "seconds": 0.013576099881902337,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/06.j2k",
+   "seconds": 0.016558900009840727,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/07.j2k",
+   "seconds": 0.015248100040480494,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/08.j2k",
+   "seconds": 0.01764030009508133,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/09.j2k",
+   "seconds": 0.018308399943634868,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/10.j2k",
+   "seconds": 0.0174233999568969,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/11.j2k",
+   "seconds": 0.01672740001231432,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/12.j2k",
+   "seconds": 0.014953000005334616,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/13.j2k",
+   "seconds": 0.01781299989670515,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/14.j2k",
+   "seconds": 0.010665199952200055,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/15.j2k",
+   "seconds": 0.01569289993494749,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/16.j2k",
+   "seconds": 0.015140999807044864,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/17.j2k",
+   "seconds": 0.015248699812218547,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/18.j2k",
+   "seconds": 0.01587240002118051,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/19.j2k",
+   "seconds": 0.012786499923095107,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/20.j2k",
+   "seconds": 0.010949600022286177,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/21.j2k",
+   "seconds": 0.01562960003502667,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/22.j2k",
+   "seconds": 0.013501399895176291,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/23.j2k",
+   "seconds": 0.015670200111344457,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/24.j2k",
+   "seconds": 0.016532599925994873,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/25.j2k",
+   "seconds": 0.014146599918603897,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/26.j2k",
+   "seconds": 0.013207199983298779,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/27.j2k",
+   "seconds": 0.015095599927008152,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/28.j2k",
+   "seconds": 0.016144399996846914,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/29.j2k",
+   "seconds": 0.014111400116235018,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/30.j2k",
+   "seconds": 0.013901399914175272,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/31.j2k",
+   "seconds": 0.014652299927547574,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/32.j2k",
+   "seconds": 0.014681600034236908,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/33.j2k",
+   "seconds": 0.013368100160732865,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/34.j2k",
+   "seconds": 0.010419599944725633,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/35.j2k",
+   "seconds": 0.01309569994919002,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/36.j2k",
+   "seconds": 0.015127099817618728,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/37.j2k",
+   "seconds": 0.01640750002115965,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/38.j2k",
+   "seconds": 0.016620799899101257,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/39.j2k",
+   "seconds": 0.01639260002411902,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/40.j2k",
+   "seconds": 0.015589799964800477,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/41.j2k",
+   "seconds": 0.014019900001585484,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/42.j2k",
+   "seconds": 0.013107300037518144,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/43.j2k",
+   "seconds": 0.01585149997845292,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/44.j2k",
+   "seconds": 0.014500300167128444,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/45.j2k",
+   "seconds": 0.015055399853736162,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/46.j2k",
+   "seconds": 0.014875900000333786,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/47.j2k",
+   "seconds": 0.014108699979260564,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/48.j2k",
+   "seconds": 0.013774400111287832,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/49.j2k",
+   "seconds": 0.012807900086045265,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/50.j2k",
+   "seconds": 0.011964700184762478,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/51.j2k",
+   "seconds": 0.015154100023210049,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/52.j2k",
+   "seconds": 0.016316100023686886,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/53.j2k",
+   "seconds": 0.01446800003759563,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/54.j2k",
+   "seconds": 0.013712599873542786,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/55.j2k",
+   "seconds": 0.013237399980425835,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/56.j2k",
+   "seconds": 0.01602250011637807,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/57.j2k",
+   "seconds": 0.01604689983651042,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/58.j2k",
+   "seconds": 0.015064699808135629,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/59.j2k",
+   "seconds": 0.015482099959626794,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/60.j2k",
+   "seconds": 0.01380079984664917,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/61.j2k",
+   "seconds": 0.013380399905145168,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/62.j2k",
+   "seconds": 0.011183799942955375,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/0.25MP/63.j2k",
+   "seconds": 0.015223199967294931,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/00.j2k",
+   "seconds": 0.05000179982744157,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/01.j2k",
+   "seconds": 0.04548790003173053,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/02.j2k",
+   "seconds": 0.046839999966323376,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/03.j2k",
+   "seconds": 0.04819180001504719,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/04.j2k",
+   "seconds": 0.0476927999407053,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/05.j2k",
+   "seconds": 0.04680450004525483,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/06.j2k",
+   "seconds": 0.05527959996834397,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/07.j2k",
+   "seconds": 0.054100999841466546,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/08.j2k",
+   "seconds": 0.04825969994999468,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/09.j2k",
+   "seconds": 0.04906190000474453,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/10.j2k",
+   "seconds": 0.048429699847474694,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/11.j2k",
+   "seconds": 0.04843669990077615,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/12.j2k",
+   "seconds": 0.04685259982943535,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/13.j2k",
+   "seconds": 0.05143540003336966,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/14.j2k",
+   "seconds": 0.044995399890467525,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/15.j2k",
+   "seconds": 0.047520400024950504,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/16.j2k",
+   "seconds": 0.0481133998837322,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/17.j2k",
+   "seconds": 0.04681140021421015,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/18.j2k",
+   "seconds": 0.04898630012758076,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/19.j2k",
+   "seconds": 0.04372499999590218,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/20.j2k",
+   "seconds": 0.049857200123369694,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/21.j2k",
+   "seconds": 0.04910429986193776,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/22.j2k",
+   "seconds": 0.049371999921277165,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/23.j2k",
+   "seconds": 0.04806750011630356,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/24.j2k",
+   "seconds": 0.0498802000656724,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/25.j2k",
+   "seconds": 0.04689579992555082,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/26.j2k",
+   "seconds": 0.04554590000770986,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/27.j2k",
+   "seconds": 0.04762189998291433,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/28.j2k",
+   "seconds": 0.05126350000500679,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/29.j2k",
+   "seconds": 0.0525974000338465,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/30.j2k",
+   "seconds": 0.053080799989402294,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/31.j2k",
+   "seconds": 0.046311500016599894,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/32.j2k",
+   "seconds": 0.04605440003797412,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/33.j2k",
+   "seconds": 0.045907000079751015,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/34.j2k",
+   "seconds": 0.050144300097599626,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/35.j2k",
+   "seconds": 0.047638900112360716,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/36.j2k",
+   "seconds": 0.04887979989871383,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/37.j2k",
+   "seconds": 0.04723659995943308,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/38.j2k",
+   "seconds": 0.04888519993983209,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/39.j2k",
+   "seconds": 0.048754499992355704,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/40.j2k",
+   "seconds": 0.04688669997267425,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/41.j2k",
+   "seconds": 0.04682009993121028,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/42.j2k",
+   "seconds": 0.04776349989697337,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/43.j2k",
+   "seconds": 0.04709179978817701,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/44.j2k",
+   "seconds": 0.047993999905884266,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/45.j2k",
+   "seconds": 0.04772699996829033,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/46.j2k",
+   "seconds": 0.04816960007883608,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/47.j2k",
+   "seconds": 0.04377290001139045,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/48.j2k",
+   "seconds": 0.046053600031882524,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/49.j2k",
+   "seconds": 0.04855680000036955,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/50.j2k",
+   "seconds": 0.047926600091159344,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/51.j2k",
+   "seconds": 0.051169600104913116,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/52.j2k",
+   "seconds": 0.05327289993874729,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/53.j2k",
+   "seconds": 0.052141900174319744,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/54.j2k",
+   "seconds": 0.05105950008146465,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/55.j2k",
+   "seconds": 0.05054299999028444,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/56.j2k",
+   "seconds": 0.05502089997753501,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/57.j2k",
+   "seconds": 0.0515576999168843,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/58.j2k",
+   "seconds": 0.04978410014882684,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/59.j2k",
+   "seconds": 0.04934910009615123,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/60.j2k",
+   "seconds": 0.048970700008794665,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/61.j2k",
+   "seconds": 0.04489809996448457,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/62.j2k",
+   "seconds": 0.05126470001414418,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/1MP/63.j2k",
+   "seconds": 0.05113889998756349,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/00.j2k",
+   "seconds": 0.17915580002591014,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/01.j2k",
+   "seconds": 0.16626890003681183,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/02.j2k",
+   "seconds": 0.1728789999615401,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/03.j2k",
+   "seconds": 0.17865170002914965,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/04.j2k",
+   "seconds": 0.16300980001688004,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/05.j2k",
+   "seconds": 0.17047210014425218,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/06.j2k",
+   "seconds": 0.18355740001425147,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/07.j2k",
+   "seconds": 0.17110469983890653,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/08.j2k",
+   "seconds": 0.1706927998457104,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/09.j2k",
+   "seconds": 0.19303099997341633,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/10.j2k",
+   "seconds": 0.16609140019863844,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/11.j2k",
+   "seconds": 0.17451880010776222,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/12.j2k",
+   "seconds": 0.17756009986624122,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/13.j2k",
+   "seconds": 0.1653990000486374,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/14.j2k",
+   "seconds": 0.18262630002573133,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/15.j2k",
+   "seconds": 0.17591260001063347,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/16.j2k",
+   "seconds": 0.16213260008953512,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/17.j2k",
+   "seconds": 0.17149249999783933,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/18.j2k",
+   "seconds": 0.1715570001397282,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/19.j2k",
+   "seconds": 0.16585189988836646,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/20.j2k",
+   "seconds": 0.1814645000267774,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/21.j2k",
+   "seconds": 0.17741339979693294,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/22.j2k",
+   "seconds": 0.17586860014125705,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/23.j2k",
+   "seconds": 0.17308800015598536,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/24.j2k",
+   "seconds": 0.1780877998098731,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/25.j2k",
+   "seconds": 0.17875290010124445,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/26.j2k",
+   "seconds": 0.16855770000256598,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/27.j2k",
+   "seconds": 0.16651190002448857,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/28.j2k",
+   "seconds": 0.1753221999388188,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/29.j2k",
+   "seconds": 0.1724336000625044,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/30.j2k",
+   "seconds": 0.17551130009815097,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/31.j2k",
+   "seconds": 0.17207400011830032,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/32.j2k",
+   "seconds": 0.16669499990530312,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/33.j2k",
+   "seconds": 0.17160389991477132,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/34.j2k",
+   "seconds": 0.16867310018278658,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/35.j2k",
+   "seconds": 0.1822225998621434,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/36.j2k",
+   "seconds": 0.17345130001194775,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/37.j2k",
+   "seconds": 0.17775649996474385,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/38.j2k",
+   "seconds": 0.16697220015339553,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/39.j2k",
+   "seconds": 0.16601079981774092,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/40.j2k",
+   "seconds": 0.16194600006565452,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/41.j2k",
+   "seconds": 0.1863965999800712,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/42.j2k",
+   "seconds": 0.1701723001897335,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/43.j2k",
+   "seconds": 0.18673040019348264,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/44.j2k",
+   "seconds": 0.1682757001835853,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/45.j2k",
+   "seconds": 0.17235160013660789,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/46.j2k",
+   "seconds": 0.16457529994659126,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/47.j2k",
+   "seconds": 0.17554190009832382,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/48.j2k",
+   "seconds": 0.18166360002942383,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/49.j2k",
+   "seconds": 0.17149859992787242,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/50.j2k",
+   "seconds": 0.16556139988824725,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/51.j2k",
+   "seconds": 0.16366539988666773,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/52.j2k",
+   "seconds": 0.1606082001235336,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/53.j2k",
+   "seconds": 0.17211779998615384,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/54.j2k",
+   "seconds": 0.1975918998941779,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/55.j2k",
+   "seconds": 0.1718959000427276,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/56.j2k",
+   "seconds": 0.16875749989412725,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/57.j2k",
+   "seconds": 0.1691297001671046,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/58.j2k",
+   "seconds": 0.16393160005100071,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/59.j2k",
+   "seconds": 0.16853779996745288,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/60.j2k",
+   "seconds": 0.18681970005854964,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/61.j2k",
+   "seconds": 0.1774888001382351,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/62.j2k",
+   "seconds": 0.1642920000012964,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/batchset/Y-rgb8/4MP/63.j2k",
+   "seconds": 0.166880700038746,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/bpp/Y-rgb8/r12.j2k",
+   "seconds": 0.17153019993565977,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/bpp/Y-rgb8/r16.j2k",
+   "seconds": 0.16966739995405078,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/bpp/Y-rgb8/r2.j2k",
+   "seconds": 0.24192020017653704,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/bpp/Y-rgb8/r24.j2k",
+   "seconds": 0.17335640010423958,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/bpp/Y-rgb8/r3.j2k",
+   "seconds": 0.21416299999691546,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/bpp/Y-rgb8/r32.j2k",
+   "seconds": 0.1600752999074757,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/bpp/Y-rgb8/r4.j2k",
+   "seconds": 0.2046511999797076,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/bpp/Y-rgb8/r48.j2k",
+   "seconds": 0.16812080005183816,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/bpp/Y-rgb8/r6.j2k",
+   "seconds": 0.19055870012380183,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/bpp/Y-rgb8/r64.j2k",
+   "seconds": 0.16710970015265048,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/bpp/Y-rgb8/r8.j2k",
+   "seconds": 0.17951589985750616,
+   "status": "identical"
+  },
+  {
+   "set": "generated",
+   "file": "generated/bpp/L-rgb8/lossless.j2k",
+   "seconds": 0.19779479992575943,
+   "status": "identical"
+  }
+ ]
+}

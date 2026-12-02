@@ -1,0 +1,586 @@
+{
+ "about": "GPU memory a decode really allocates (CuPy pool peak) against the library's estimate. Per file: no cap. Per batch: no cap, then planning as a 2 GB and a 4 GB card (EJ2K_GPU_MEMORY_MB). 'groups' are the batch groups decode_batch formed (estimate and budget as it computed them); peak_mb is for the whole call, with every result still held. For decodes of a few MB the per-file reading is a lower bound: the pool can serve them from partly used blocks. Files a batch declines go to decode() one by one (OpenJPEG if over budget).",
+ "gpu": "NVIDIA GeForce GTX 1070, 8 GB",
+ "files": [
+  {
+   "file": "0.0625MP.j2k",
+   "samples": 187272,
+   "ncb": 102,
+   "data": 104712,
+   "estimate_mb": 68.32586669921875,
+   "peak_first_mb": 1.58251953125,
+   "output_mb": 0.17859649658203125,
+   "peak_steady_mb": 1.4296875,
+   "ratio_first": 0.02316135319902345
+  },
+  {
+   "file": "1MP.j2k",
+   "samples": 3002475,
+   "ncb": 894,
+   "data": 1543489,
+   "estimate_mb": 112.89598178863525,
+   "peak_first_mb": 37.4658203125,
+   "output_mb": 2.8633832931518555,
+   "peak_steady_mb": 24.47265625,
+   "ratio_first": 0.3318614154279096
+  },
+  {
+   "file": "4MP.j2k",
+   "samples": 11997651,
+   "ncb": 3228,
+   "data": 6253481,
+   "estimate_mb": 250.02281284332275,
+   "peak_first_mb": 140.45263671875,
+   "output_mb": 11.441851615905762,
+   "peak_steady_mb": 88.4736328125,
+   "ratio_first": 0.5617592855687329
+  },
+  {
+   "file": "16MP.j2k",
+   "samples": 48000402,
+   "ncb": 12348,
+   "data": 22970130,
+   "estimate_mb": 790.749834060669,
+   "peak_first_mb": 544.06640625,
+   "output_mb": 45.776750564575195,
+   "peak_steady_mb": 338.126953125,
+   "ratio_first": 0.6880385968038755
+  },
+  {
+   "file": "1MP.j2k",
+   "samples": 3002475,
+   "ncb": 894,
+   "data": 149970,
+   "estimate_mb": 111.56701850891113,
+   "peak_first_mb": 35.9208984375,
+   "output_mb": 2.8633832931518555,
+   "peak_steady_mb": 24.25390625,
+   "ratio_first": 0.32196700169621284
+  },
+  {
+   "file": "4MP.j2k",
+   "samples": 11997651,
+   "ncb": 3228,
+   "data": 599594,
+   "estimate_mb": 244.63084602355957,
+   "peak_first_mb": 118.63916015625,
+   "output_mb": 11.441851615905762,
+   "peak_steady_mb": 117.814453125,
+   "ratio_first": 0.48497220233961935
+  },
+  {
+   "file": "16MP.j2k",
+   "samples": 48000402,
+   "ncb": 12348,
+   "data": 2399867,
+   "estimate_mb": 771.1325025558472,
+   "peak_first_mb": 395.724609375,
+   "output_mb": 45.776750564575195,
+   "peak_steady_mb": 392.494140625,
+   "ratio_first": 0.5131732977969512
+  },
+  {
+   "file": "big_building.j2k",
+   "samples": 117158976,
+   "ncb": 29862,
+   "data": 52107713,
+   "estimate_mb": 1826.477105140686,
+   "peak_first_mb": 1317.017578125,
+   "output_mb": 111.73150634765625,
+   "peak_steady_mb": 1265.08837890625,
+   "ratio_first": 0.7210698532263045
+  },
+  {
+   "file": "big_building.j2k",
+   "samples": 117158976,
+   "ncb": 29862,
+   "data": 5857703,
+   "estimate_mb": 1782.3696584701538,
+   "peak_first_mb": 1111.94873046875,
+   "output_mb": 111.73150634765625,
+   "peak_steady_mb": 1104.0869140625,
+   "ratio_first": 0.6238597729626746
+  },
+  {
+   "file": "big_building.j2k",
+   "samples": 39052992,
+   "ncb": 9954,
+   "data": 57856100,
+   "estimate_mb": 690.1036491394043,
+   "peak_first_mb": 478.19482421875,
+   "output_mb": 74.4876708984375,
+   "peak_steady_mb": 273.3046875,
+   "ratio_first": 0.6929318875723729
+  },
+  {
+   "file": "deer.j2k",
+   "samples": 9437184,
+   "ncb": 2316,
+   "data": 6268251,
+   "estimate_mb": 205.6638059616089,
+   "peak_first_mb": 105.1533203125,
+   "output_mb": 9.0,
+   "peak_steady_mb": 98.279296875,
+   "ratio_first": 0.5112874373827785
+  },
+  {
+   "file": "deer.j2k",
+   "samples": 9437184,
+   "ncb": 2316,
+   "data": 6274447,
+   "estimate_mb": 205.49743556976318,
+   "peak_first_mb": 104.4306640625,
+   "output_mb": 9.0,
+   "peak_steady_mb": 98.279296875,
+   "ratio_first": 0.5081847555564625
+  },
+  {
+   "file": "deer.j2k",
+   "samples": 3145728,
+   "ncb": 196608,
+   "data": 2595735,
+   "estimate_mb": 941.1629858016968,
+   "peak_first_mb": 870.34326171875,
+   "output_mb": 3.0,
+   "peak_steady_mb": 862.0927734375,
+   "ratio_first": 0.9247529650535274
+  },
+  {
+   "file": "deer.j2k",
+   "samples": 9437184,
+   "ncb": 8589,
+   "data": 6319005,
+   "estimate_mb": 377.5697946548462,
+   "peak_first_mb": 278.31591796875,
+   "output_mb": 9.0,
+   "peak_steady_mb": 235.6376953125,
+   "ratio_first": 0.7371244254937589
+  },
+  {
+   "file": "deer.j2k",
+   "samples": 9437184,
+   "ncb": 2316,
+   "data": 471521,
+   "estimate_mb": 200.1886224746704,
+   "peak_first_mb": 99.818359375,
+   "output_mb": 9.0,
+   "peak_steady_mb": 98.279296875,
+   "ratio_first": 0.4986215407303174
+  },
+  {
+   "file": "T33UWP_20230711T094549_B01.jp2",
+   "samples": 3348900,
+   "ncb": 210454,
+   "data": 1601840,
+   "estimate_mb": 942.4518508911133,
+   "peak_first_mb": 871.24951171875,
+   "output_mb": 6.387519836425781,
+   "peak_steady_mb": 862.4140625,
+   "ratio_first": 0.9244498919440398
+  },
+  {
+   "file": "T33UWP_20230711T094549_B05.jp2",
+   "samples": 30140100,
+   "ncb": 473344,
+   "data": 14790281,
+   "estimate_mb": 1172.4669580459595,
+   "peak_first_mb": 1006.0078125,
+   "output_mb": 57.48767852783203,
+   "peak_steady_mb": 986.14501953125,
+   "ratio_first": 0.8580265785712364
+  },
+  {
+   "file": "T33UWP_20230711T094549_B02.jp2",
+   "samples": 120560400,
+   "ncb": 29671,
+   "data": 44854195,
+   "estimate_mb": 1840.2724599838257,
+   "peak_first_mb": 1317.822265625,
+   "output_mb": 229.95071411132812,
+   "peak_steady_mb": 1272.80810546875,
+   "ratio_first": 0.7161017155234625
+  },
+  {
+   "file": "T33UWP_20230711T094549_TCI.jp2",
+   "samples": 361681200,
+   "ncb": 1420032,
+   "data": 66494744,
+   "estimate_mb": 3798.181297302246,
+   "peak_first_mb": 3771.6123046875,
+   "output_mb": 344.9260711669922,
+   "peak_steady_mb": 3600.3466796875,
+   "ratio_first": 0.9930048118994169
+  },
+  {
+   "file": "MG1_J2KR.j2k",
+   "samples": 14290496,
+   "ncb": 3597,
+   "data": 12230266,
+   "estimate_mb": 283.3351421356201,
+   "peak_first_mb": 165.0009765625,
+   "output_mb": 27.2569580078125,
+   "peak_steady_mb": 98.54736328125,
+   "ratio_first": 0.5823526701235008
+  },
+  {
+   "file": "RG1_J2KR.j2k",
+   "samples": 3599155,
+   "ncb": 976,
+   "data": 4282640,
+   "estimate_mb": 122.3093032836914,
+   "peak_first_mb": 44.17041015625,
+   "output_mb": 6.864843368530273,
+   "peak_steady_mb": 26.279296875,
+   "ratio_first": 0.3611369615424801
+  },
+  {
+   "file": "0066.j2k",
+   "samples": 262144,
+   "ncb": 70,
+   "data": 173779,
+   "estimate_mb": 68.08539867401123,
+   "peak_first_mb": 2.208984375,
+   "output_mb": 0.5,
+   "peak_steady_mb": 2.0,
+   "ratio_first": 0.03244431872355604
+  },
+  {
+   "file": "0450.j2k",
+   "samples": 16384,
+   "ncb": 16,
+   "data": 13237,
+   "estimate_mb": 64.57640552520752,
+   "peak_first_mb": 0.1708984375,
+   "output_mb": 0.03125,
+   "peak_steady_mb": 0.125,
+   "ratio_first": 0.0026464532379909173
+  },
+  {
+   "file": "pm001066.jp2",
+   "samples": 117586800,
+   "ncb": 30330,
+   "data": 5914722,
+   "estimate_mb": 1798.522439956665,
+   "peak_first_mb": 1115.287109375,
+   "output_mb": 112.13951110839844,
+   "peak_steady_mb": 1107.3505859375,
+   "ratio_first": 0.6201129797423448
+  },
+  {
+   "file": "pm009750.jp2",
+   "samples": 480875472,
+   "ncb": 122946,
+   "data": 31416582,
+   "estimate_mb": 4609.784406661987,
+   "peak_first_mb": 3918.29638671875,
+   "output_mb": 458.5985870361328,
+   "peak_steady_mb": 3879.0234375,
+   "ratio_first": 0.8499955835366378
+  },
+  {
+   "file": "specimensofborde00ameriala_0100.jp2",
+   "samples": 19234644,
+   "ncb": 4884,
+   "data": 255855,
+   "estimate_mb": 344.9308156967163,
+   "peak_first_mb": 173.6533203125,
+   "output_mb": 18.343585968017578,
+   "peak_steady_mb": 161.7490234375,
+   "ratio_first": 0.5034439151565581
+  }
+ ],
+ "batches_uncapped": [
+  {
+   "batch": "book",
+   "first": 0,
+   "files": 16,
+   "estimate_all_mb": 3256.2928409576416,
+   "peak_mb": 2563.69384765625,
+   "declined": 0,
+   "output_mb": 292.7251167297363
+  },
+  {
+   "batch": "book",
+   "first": 16,
+   "files": 16,
+   "estimate_all_mb": 3261.732672691345,
+   "peak_mb": 2569.115234375,
+   "declined": 0,
+   "output_mb": 293.49737548828125
+  },
+  {
+   "batch": "book",
+   "first": 32,
+   "files": 16,
+   "estimate_all_mb": 3262.746039390564,
+   "peak_mb": 2570.12744140625,
+   "declined": 0,
+   "output_mb": 293.49737548828125
+  },
+  {
+   "batch": "ct",
+   "first": 0,
+   "files": 133,
+   "estimate_all_mb": 607.4585609436035,
+   "peak_mb": 410.748046875,
+   "declined": 0,
+   "output_mb": 66.5
+  },
+  {
+   "batch": "perf",
+   "first": 0,
+   "files": 900,
+   "estimate_all_mb": 582.4787349700928,
+   "peak_mb": 462.59423828125,
+   "declined": 0,
+   "output_mb": 28.125
+  },
+  {
+   "batch": "batch4mp",
+   "first": 0,
+   "files": 64,
+   "estimate_all_mb": 7083.408232688904,
+   "peak_mb": 5668.888671875,
+   "declined": 0,
+   "output_mb": 732.2785034179688
+  },
+  {
+   "batch": "s2t31",
+   "first": 0,
+   "files": 14,
+   "estimate_all_mb": 9736.651317596436,
+   "peak_mb": 5492.20703125,
+   "declined": 0,
+   "output_mb": 1628.8175582885742
+  }
+ ],
+ "batches_cap_2048_mb": [
+  {
+   "batch": "book",
+   "first": 0,
+   "files": 16,
+   "estimate_all_mb": 3256.2928409576416,
+   "peak_mb": 948.05859375,
+   "declined": 0,
+   "output_mb": 292.7251167297363,
+   "groups": [
+    {
+     "files": 5,
+     "estimate_mb": 1486,
+     "budget_mb": 1638
+    },
+    {
+     "files": 5,
+     "estimate_mb": 1462,
+     "budget_mb": 1565
+    },
+    {
+     "files": 5,
+     "estimate_mb": 1469,
+     "budget_mb": 1492
+    },
+    {
+     "files": 1,
+     "estimate_mb": 345,
+     "budget_mb": 1418
+    }
+   ]
+  },
+  {
+   "batch": "book",
+   "first": 16,
+   "files": 16,
+   "estimate_all_mb": 3261.732672691345,
+   "peak_mb": 947.56005859375,
+   "declined": 0,
+   "output_mb": 293.49737548828125,
+   "groups": [
+    {
+     "files": 5,
+     "estimate_mb": 1469,
+     "budget_mb": 1638
+    },
+    {
+     "files": 5,
+     "estimate_mb": 1468,
+     "budget_mb": 1565
+    },
+    {
+     "files": 5,
+     "estimate_mb": 1469,
+     "budget_mb": 1491
+    },
+    {
+     "files": 1,
+     "estimate_mb": 344,
+     "budget_mb": 1418
+    }
+   ]
+  },
+  {
+   "batch": "book",
+   "first": 32,
+   "files": 16,
+   "estimate_all_mb": 3262.746039390564,
+   "peak_mb": 947.87255859375,
+   "declined": 0,
+   "output_mb": 293.49737548828125,
+   "groups": [
+    {
+     "files": 5,
+     "estimate_mb": 1469,
+     "budget_mb": 1638
+    },
+    {
+     "files": 5,
+     "estimate_mb": 1469,
+     "budget_mb": 1565
+    },
+    {
+     "files": 5,
+     "estimate_mb": 1469,
+     "budget_mb": 1491
+    },
+    {
+     "files": 1,
+     "estimate_mb": 344,
+     "budget_mb": 1418
+    }
+   ]
+  },
+  {
+   "batch": "ct",
+   "first": 0,
+   "files": 133,
+   "estimate_all_mb": 607.4585609436035,
+   "peak_mb": 410.748046875,
+   "declined": 0,
+   "output_mb": 66.5,
+   "groups": [
+    {
+     "files": 133,
+     "estimate_mb": 607,
+     "budget_mb": 1638
+    }
+   ]
+  },
+  {
+   "batch": "perf",
+   "first": 0,
+   "files": 900,
+   "estimate_all_mb": 582.4787349700928,
+   "peak_mb": 462.59423828125,
+   "declined": 0,
+   "output_mb": 28.125,
+   "groups": [
+    {
+     "files": 900,
+     "estimate_mb": 582,
+     "budget_mb": 1638
+    }
+   ]
+  },
+  {
+   "batch": "s2t31",
+   "first": 0,
+   "files": 14,
+   "estimate_all_mb": 9736.651317596436,
+   "peak_mb": 1595.0478515625,
+   "declined": 5,
+   "output_mb": 364.08863067626953,
+   "groups": []
+  }
+ ],
+ "batches_cap_4096_mb": [
+  {
+   "batch": "book",
+   "first": 0,
+   "files": 16,
+   "estimate_all_mb": 3256.2928409576416,
+   "peak_mb": 2563.69384765625,
+   "declined": 0,
+   "output_mb": 292.7251167297363,
+   "groups": [
+    {
+     "files": 16,
+     "estimate_mb": 3256,
+     "budget_mb": 3276
+    }
+   ]
+  },
+  {
+   "batch": "book",
+   "first": 16,
+   "files": 16,
+   "estimate_all_mb": 3261.732672691345,
+   "peak_mb": 2569.115234375,
+   "declined": 0,
+   "output_mb": 293.49737548828125,
+   "groups": [
+    {
+     "files": 16,
+     "estimate_mb": 3261,
+     "budget_mb": 3276
+    }
+   ]
+  },
+  {
+   "batch": "book",
+   "first": 32,
+   "files": 16,
+   "estimate_all_mb": 3262.746039390564,
+   "peak_mb": 2570.12744140625,
+   "declined": 0,
+   "output_mb": 293.49737548828125,
+   "groups": [
+    {
+     "files": 16,
+     "estimate_mb": 3262,
+     "budget_mb": 3276
+    }
+   ]
+  },
+  {
+   "batch": "ct",
+   "first": 0,
+   "files": 133,
+   "estimate_all_mb": 607.4585609436035,
+   "peak_mb": 410.748046875,
+   "declined": 0,
+   "output_mb": 66.5,
+   "groups": [
+    {
+     "files": 133,
+     "estimate_mb": 607,
+     "budget_mb": 3276
+    }
+   ]
+  },
+  {
+   "batch": "perf",
+   "first": 0,
+   "files": 900,
+   "estimate_all_mb": 582.4787349700928,
+   "peak_mb": 462.59423828125,
+   "declined": 0,
+   "output_mb": 28.125,
+   "groups": [
+    {
+     "files": 900,
+     "estimate_mb": 582,
+     "budget_mb": 3276
+    }
+   ]
+  },
+  {
+   "batch": "s2t31",
+   "first": 0,
+   "files": 14,
+   "estimate_all_mb": 9736.651317596436,
+   "peak_mb": 2732.7978515625,
+   "declined": 1,
+   "output_mb": 1283.891487121582,
+   "groups": []
+  }
+ ]
+}

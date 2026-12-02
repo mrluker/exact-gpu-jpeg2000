@@ -1,0 +1,71 @@
+{
+ "what": "R1 (re-audit of 14d9cd2): drop_device_tables freed GPU tables a queued Tier-1 kernel on another stream was still to read. Runs of tests/test_audit_regressions.py test_dropped_tables_are_not_reused_under_a_queued_kernel, three times on each code, in round 29 (2026-12-01), and the concurrency gate with --streams --drop-tables on the old code.",
+ "test_old_code": {
+  "code": "14d9cd2 (src/ of that commit; native Tier-2 library of this release)",
+  "runs": [
+   {
+    "run": 0,
+    "ok": false,
+    "wrong": "a dropped table was reused under the kernel",
+    "s": 1.9
+   },
+   {
+    "run": 1,
+    "ok": false,
+    "wrong": "a dropped table was reused under the kernel",
+    "s": 0.9
+   },
+   {
+    "run": 2,
+    "ok": false,
+    "wrong": "a dropped table was reused under the kernel",
+    "s": 0.9
+   }
+  ],
+  "failed": 3
+ },
+ "test_new_code": {
+  "code": "08aaeb0 (the same src/ and native/ as this release's commit)",
+  "runs": [
+   {
+    "run": 0,
+    "ok": true,
+    "s": 1.7
+   },
+   {
+    "run": 1,
+    "ok": true,
+    "s": 0.9
+   },
+   {
+    "run": 2,
+    "ok": true,
+    "s": 0.9
+   }
+  ],
+  "failed": 0
+ },
+ "concurrency_streams_old_code": {
+  "threads": 4,
+  "rounds": 5,
+  "measure": false,
+  "streams": true,
+  "drop_tables": true,
+  "table_drops": 604135,
+  "files": 15,
+  "decodes": 1800,
+  "failures": 0,
+  "seconds": 555.1,
+  "measurement_thread_still_running": false,
+  "by_kind": {
+   "decode": 300,
+   "decode_batch": 900,
+   "decode_gpu_route": 300,
+   "wpb_forced": 300
+  },
+  "gpu_decodes": 1800,
+  "failed": [],
+  "src": "the code before the R1 fix (commit 14d9cd2), for comparison"
+ },
+ "note": "The gate on the old code gives 0 wrong: its threads seldom share one layout at the same moment. The test forces it (tables uploaded on one stream, the decode queued behind a busy kernel on another, the cache dropped and same-size blocks written by a kernel on the first)."
+}
