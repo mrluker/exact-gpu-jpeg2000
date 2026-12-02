@@ -21,8 +21,10 @@ been run on Linux or on newer GPUs yet. How each number is measured and which re
 JPEG 2000 is a format used for medical images (DICOM), satellite products, map and book archives, and digital
 cinema. In those fields the decoded values are data: they are measured, compared with a baseline, fed to a model,
 or kept as the record. A decoder that returns OpenJPEG's samples exactly lets a pipeline move from the CPU to the
-GPU without changing a single result: test baselines, checksums of decoded pixels and measurements keep working, and
-a file the GPU path cannot reproduce is decoded by OpenJPEG instead, so the output is the same whichever route ran.
+GPU without changing a single result:
+- test baselines
+- checksums of decoded pixels and measurements keep working
+- files the GPU path cannot reproduce is intelligently rerouted to the CPU and decoded by OpenJPEG instead, so the output is the same whichever route ran.
 
 nvJPEG2000 returns OpenJPEG's samples on lossless files but not on lossy ones: on the public set it was identical on
 <!--claim:nvj-exact-open#1-->43/43 lossless files and <!--claim:nvj-exact-open#2-->0/34 lossy ones, each lossy sample at
