@@ -1,6 +1,8 @@
 # exact-gpu-jpeg2000
 
-**A JPEG 2000 decoder for NVIDIA GPUs whose output is identical to OpenJPEG's.** Every decoded sample, lossless
+**A JPEG 2000 decoder for NVIDIA GPUs whose output is identical to OpenJPEG's.**
+
+Every decoded sample, lossless
 (5/3) and lossy (9/7), equals what OpenJPEG 2.5.4 returns, bit for bit. Our public benchmark set has 77 files: 14
 photographs in three codings, 30 crops and compression rates of one of them, and 5 Sentinel-2 bands. Every one
 decodes identically (<!--claim:exact-open-->77/77), and `decode()`, the call you would use, is faster than NVIDIA's
