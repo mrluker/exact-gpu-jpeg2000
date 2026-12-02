@@ -26,8 +26,7 @@ GPU without changing a single result:
 - checksums of decoded pixels and measurements keep working
 - files the GPU path cannot reproduce is intelligently rerouted to the CPU and decoded by OpenJPEG instead, so the output is the same whichever route ran.
 
-nvJPEG2000 returns OpenJPEG's samples on lossless files but not on lossy ones: on the public set it was identical on
-<!--claim:nvj-exact-open#1-->43/43 lossless files and <!--claim:nvj-exact-open#2-->0/34 lossy ones, each lossy sample at
+nvJPEG2000 returns OpenJPEG's samples on lossless files but not on lossy ones: on the public set it was identical on 0/34 lossy ones, each lossy sample at
 most one level off. Both are valid decodes: the JPEG 2000 standard does not fix lossy output to the last bit. If
 you only need to look at images, that difference may not matter to you.
 
