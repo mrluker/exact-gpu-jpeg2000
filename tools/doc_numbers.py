@@ -134,15 +134,17 @@ def gate(path):
 
 R19 = "release19_20261201"       # release 19: only the old-code concurrency run (and its run.json) is kept
 R20 = "release20_20261201"       # bench/reproduce.py's whole chain on commit 8592974, in one folder
+R21 = "release21_20261202"       # version 0.1.0's source: the identity stages only (fetch check, survey, gates, fuzz,
+                                 # concurrency); the times and every other claim are release 20's
 CURRENT = R20                    # the release the docs describe
 SAT = MED = CURRENT              # the satellite, medical and heritage results are in the release folder too
 
 
-def gates():
+def gates(rel=None):
     """The release's gate round (gates_round*.json, tools: bench/gate.py in every mode): files / identical / declined /
     different or failed / modes."""
     import glob
-    p = sorted(glob.glob(os.path.join(RES, CURRENT, "gates_round*.json")))[-1]
+    p = sorted(glob.glob(os.path.join(RES, rel or CURRENT, "gates_round*.json")))[-1]
     g = json.load(open(p))
     nat = g["modes"]["native"]
     st = nat["by_status"]
@@ -161,16 +163,16 @@ def gates_2gb():
     return st.get("identical", 0), st.get("declined", 0)
 
 
-def fuzz():
+def fuzz(rel=None):
     """The release's fuzzing (bench/fuzz.py, every run of the round): cases / findings."""
     import glob
-    g = json.load(open(sorted(glob.glob(os.path.join(RES, CURRENT, "gates_round*.json")))[-1]))
+    g = json.load(open(sorted(glob.glob(os.path.join(RES, rel or CURRENT, "gates_round*.json")))[-1]))
     return g["fuzz"]["cases"], g["fuzz"]["findings"]
 
 
-def concurrency():
+def concurrency(rel=None):
     """bench/concurrency_gate.py in the release: decodes from 4 threads at once / different or failed."""
-    c = json.load(open(os.path.join(RES, CURRENT, "concurrency.json")))
+    c = json.load(open(os.path.join(RES, rel or CURRENT, "concurrency.json")))
     return c["decodes"], c["failures"]
 
 
@@ -181,11 +183,29 @@ def concurrency_old():
     return c["decodes"], c["failures"]
 
 
-def concurrency_streams():
+def concurrency_streams(rel=None):
     """The concurrency gate with one CUDA stream per thread while another thread keeps dropping the cached GPU tables
     (--streams --drop-tables): decodes / different or failed / table drops during the run."""
-    c = json.load(open(os.path.join(RES, CURRENT, "concurrency_streams.json")))
+    c = json.load(open(os.path.join(RES, rel or CURRENT, "concurrency_streams.json")))
     return c["decodes"], c["failures"], c["table_drops"]
+
+
+def source_vs_r20():
+    """Release 21's source against release 20's (source_vs_release20.json in release 21): the files compared / those
+    that differ. Each side's lines must hash to the source id its run.json records."""
+    import hashlib
+    d = json.load(open(os.path.join(RES, R21, "source_vs_release20.json")))
+    for side, rel in (("release20", R20), ("release21", R21)):
+        lines = d[side]["source_lines"]
+        sid = hashlib.sha256(("\n".join(lines) + "\n").encode()).hexdigest()
+        if sid != json.load(open(os.path.join(RES, rel, "run.json")))["source_id"]:
+            raise ValueError(f"{side}'s lines do not hash to its run.json source_id")
+    old = dict(x.split(" ") for x in d["release20"]["source_lines"])
+    new = dict(x.split(" ") for x in d["release21"]["source_lines"])
+    differ = sorted(p for p in set(old) | set(new) if old.get(p) != new.get(p))
+    if differ != d["differ"]:
+        raise ValueError(f"differ: {differ} != {d['differ']}")
+    return len(set(old) | set(new)), len(differ)
 
 
 def r1_old_new():
@@ -552,6 +572,11 @@ CLAIMS = {
     "nvj-paths-single-tile": nvj_single_tile_spread,
     "photo-39mp-lossless": lambda: photo(("ladder-L-rgb8", "big_building.j2k")),
     "photo-39mp-lossy": lambda: photo(("ladder-Y-rgb8", "big_building.j2k")),
+    "source-v010": source_vs_r20,
+    "gates-v010": lambda: gates(R21),
+    "fuzz-v010": lambda: fuzz(R21),
+    "concurrency-v010": lambda: concurrency(R21),
+    "concurrency-streams-v010": lambda: concurrency_streams(R21),
 }
 
 

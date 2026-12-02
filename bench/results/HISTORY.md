@@ -1162,3 +1162,28 @@ What moved against us: wg04 wins 30 of 40 (was 31), wins by under 5% 8 of 75 (wa
 holds (OpenJPEG on all threads 17 s, nvJPEG2000 19.58 s). heritage.md's 2 GB book and reference.md's memory figures
 (per file at most 99% of the estimate, 56-80% per batch, still true) now cite release 20. reproduce.py and
 DATASETS.md list the two results that need an older source.
+
+## Version 0.1.0: two small fixes, release 21 re-checks identity on its source, the reference build made explicit
+
+*2026-12-02*
+
+- device_report() said the default when EJ2K_T1_SPLIT_HEAD=0 (0 is falsy); it now says "never". self_check() as a
+  process's first call ran the check twice (once in _gpu_available(), then again); it now runs it once. A test for
+  each (47 tests, all passed under pytest).
+- Version 0.1.0 (pyproject, __version__, CHANGELOG, README, white paper). run.json now also keeps source_lines, the
+  "<path> <git blob id>" lines the source id hashes, so two runs' sources can be compared file by file.
+- bench/results/release21_20261202: bench/reproduce.py --stages fetch,survey,gate,fuzz,concurrency --fuzz-cases 10000
+  on the clean tree of 0.1.0's source (run.json: source id f22d9cce..., equal to the commit's), under the GPU lock,
+  4,104 s, every stage rc 0. The same results as release 20: gates 1,148 files, 1,012 identical, 136 declined, every
+  compared pair the same, 0 different (as a 2 GB card 1,007 / 141); fuzzing 8 runs of 10,000, 0 findings; the
+  concurrency gate 1,080 decodes, 0 wrong, and with one stream per thread while the tables were released 249,879
+  times, 1,080, 0 wrong. source_vs_release20.json: of the 15 source files, only src/exact_gpu_jpeg2000/__init__.py
+  differs from release 20's. The times and the other results stay release 20's; CLAIMS.md has a section for
+  release 21 (five new claims, all checked by tools/doc_numbers.py).
+- The download step was run from the network (no --reuse, empty folders): every download matched its listed
+  SHA-256 (the three TCIA zips, rebuilt by the NBIA API on request, member by member), and all 4,061 files were equal
+  to bench/datasets.json afterwards.
+- The reference is now stated as OpenJPEG 2.5.4 built without floating-point contraction: the MSVC x86-64 build
+  holds no fused multiply-add instruction (dumpbin). The Mac port found that clang's default Release build on an
+  Apple M4 (-ffp-contract=on, 92 fused multiply-adds) differs on 474 of the 1,148 gate files, all lossy, and that
+  -ffp-contract=off matches on all of them; getting-started builds OpenJPEG with that flag.

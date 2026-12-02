@@ -35,12 +35,16 @@ import exact_gpu_jpeg2000 as ej2k
 print(ej2k.device_report()["openjpeg"], ej2k.device_report()["openjpeg_is_reference"])
 ```
 
-Linux distributions often ship an older 2.5.x. To build 2.5.4 from the release source (CMake and a C compiler):
+Linux distributions often ship an older 2.5.x. To build 2.5.4 from the release source (CMake and a C compiler),
+without floating-point contraction: the reference is OpenJPEG built so that no multiply and add are fused into one
+instruction (MSVC for x86-64 does not fuse). GCC and Clang fuse by default where the CPU has FMA, as on every ARM
+CPU, and such a build gives other samples on lossy (9/7) files: on an Apple M4, clang's default build differed on
+474 of the 1,148 gate files (`docs/CLAIMS.md`, arm-fp-contract). Lossless files are unaffected.
 
 ```bash
 curl -LO https://github.com/uclouvain/openjpeg/archive/refs/tags/v2.5.4.tar.gz
 tar xf v2.5.4.tar.gz && cd openjpeg-2.5.4
-cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_CODEC=OFF
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_CODEC=OFF -DCMAKE_C_FLAGS=-ffp-contract=off   # MSVC: leave the flag out
 cmake --build build --config Release
 export EJ2K_OPENJPEG=$PWD/build/bin/libopenjp2.so      # Windows: build\bin\Release\openjp2.dll
 ```
@@ -105,7 +109,7 @@ pip install -e ".[cuda12,test]"
 for t in tests/test_*.py; do python "$t" || echo "FAILED: $t"; done
 ```
 
-pytest collects them too (`python -m pytest tests`; the `test` extra installs it): all 45 tests passed under
+pytest collects them too (`python -m pytest tests`; the `test` extra installs it): all 47 tests passed under
 pytest `9.2.0` on 2026-12-02, on the machine of `docs/CLAIMS.md`. The tests need libopenjp2 2.5.4 (`EJ2K_OPENJPEG`), and all but two need an NVIDIA GPU:
 
 - `test_geometry.py` (layout tables against a slow reference) runs on the host only.

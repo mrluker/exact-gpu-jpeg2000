@@ -1,6 +1,6 @@
 # exact-gpu-jpeg2000: JPEG 2000 decoding on NVIDIA GPUs with OpenJPEG's exact samples
 
-**Luke Riley** · December 2026 · version 0.1.0.dev0 (not released)
+**Luke Riley** · December 2026 · version 0.1.0
 
 ---
 
@@ -51,8 +51,9 @@ file the GPU path declines is decoded by OpenJPEG with nothing to tell the two r
 
 **Definition.** For every file the GPU path decodes, the image box, each component's size, offset, subsampling,
 precision and signedness, and every sample value equal what `opj_decode` of OpenJPEG 2.5.4 returns (its int32
-samples; the library returns them in the narrowest type that holds them, or int32 on request), built with
-MSVC for x86-64, with its default decoder parameters (all resolutions, all layers, strict mode). That is how MuPDF
+samples; the library returns them in the narrowest type that holds them, or int32 on request), built without
+floating-point contraction (the reference: MSVC for x86-64, whose build has no fused multiply-add instructions; with
+GCC or Clang, `-ffp-contract=off`), with its default decoder parameters (all resolutions, all layers, strict mode). That is how MuPDF
 and `opj_decompress` call it.
 
 **Terms.** JPEG 2000 splits an image into **tiles**, each component of a tile into **resolutions** by a wavelet
@@ -692,9 +693,14 @@ formation in parallel and the MQ decoder on one lane.
   run.
 - **One GPU per process.** A process uses the GPU that was current at its first GPU decode; a call made while
   another device is current goes to OpenJPEG.
-- **One reference build.** The samples are OpenJPEG 2.5.4's as built with MSVC for x86-64. GCC or Clang builds were
-  not compared; a build for a CPU with FMA under GCC's default floating-point contraction could change lossy
-  samples. ARM builds were not checked; MuPDF's ARM copy of OpenJPEG has NEON 9/7 code that a compiler may fuse.
+- **One reference build.** The samples are OpenJPEG 2.5.4's built without floating-point contraction; the reference
+  is the MSVC build for x86-64, whose disassembly holds no fused multiply-add instruction. A build that contracts
+  gives other lossy (9/7) samples; lossless files are unaffected. That is the default of GCC and Clang where the CPU
+  has FMA, as on ARM (Apple, Graviton, Jetson, Grace): on an Apple M4, clang's default Release build of OpenJPEG
+  2.5.4 differed from the reference on 474 of the 1,148 gate files, all lossy, while a build with `-ffp-contract=off`
+  matched on all 1,148 (an observation of the Mac port, whose results file is not yet published; `docs/CLAIMS.md`).
+  GCC builds and Clang on x86-64 were not compared. MuPDF's ARM copy of OpenJPEG has NEON 9/7 code that a compiler
+  may fuse.
 - **Precision above 16 bits** is allowed by the parser but no file in the corpus has it.
 - **Not supported on the GPU** (declined to OpenJPEG): HTJ2K, Part 2, POC, PPM/PPT, JP2 palettes and channel
   definitions, reduced resolutions, layer limits and area decodes (there is no API for them).
@@ -741,8 +747,8 @@ formation in parallel and the MQ decoder on one lane.
   stage profile and the cost of exactness; records the machine, driver, commit and a source id (a hash of the
   files under `src/` and `native/`, which survives a rewritten history) in `run.json`; draws the charts; and prints
   each claim of `docs/CLAIMS.md` computed from the run beside the published value. `docs/DATASETS.md` describes
-  each step. A release's results folder is this command's output; its download step has so far been run only from
-  local copies of the sources.
+  each step. A release's results folder is this command's output; its download step has also been run from the
+  network, into empty folders, with every file equal to its listed hash afterwards.
 - `python bench/quick_check.py`: synthetic images made with Pillow, needing no data. It decodes them on the GPU
   route and with OpenJPEG, checks every sample, times both, checks a batch, and prints the machine and
   `device_report()`.
@@ -780,7 +786,10 @@ change on byte identity against the reference and on fuzzing.
 
 Windows 10 (64-bit); an NVIDIA GTX 1070 (8 GB, compute capability 6.1) on a PCIe 3.0 ×8 link; an Intel i7-6700 (4
 cores, 8 threads); Python 3.12, CuPy 14.2.0 with the CUDA 12 runtime packages from pip; OpenJPEG 2.5.4 built with
-MSVC (default build); Pillow with OpenJPEG 2.5.4 inside; nvJPEG2000 0.12.0. The gates, the fuzzing, the
+MSVC (default build, no fused multiply-add instructions); Pillow with OpenJPEG 2.5.4 inside; nvJPEG2000 0.12.0. The gates, the fuzzing, the
 performance figures and the cost of exactness: release 20 (`bench/results/release20_20261201`, whose `run.json`
-records the commit, a hash of the source, the driver, the operating system and the GPU). The development
+records the commit, a hash of the source, the driver, the operating system and the GPU). Version 0.1.0 changes one
+source file of release 20's, outside the decode code (the version string, `device_report()` and `self_check()`);
+release 21 (`bench/results/release21_20261202`) re-ran the data check, the gates in every mode, the fuzzing and the
+concurrency gates on 0.1.0's source with the same results (`docs/CLAIMS.md`). The development
 history and the earlier measurements are in [`bench/results/HISTORY.md`](../bench/results/HISTORY.md).

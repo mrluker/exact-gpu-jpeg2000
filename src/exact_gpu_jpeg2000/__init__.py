@@ -24,7 +24,7 @@ import numpy as np
 from . import _codestream, _openjpeg
 from ._codestream import CodestreamError, Unsupported
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0"
 __all__ = ["decode", "decode_batch", "decode_cpu", "Image", "DecodeError", "device_report", "self_check",
            "configure", "clear_caches"]
 
@@ -360,6 +360,8 @@ def self_check() -> dict:
     """Run the self-check now (it also runs once per process before the first GPU decode) and return its report.
     It follows the one-GPU rule: on a process whose GPU path is off, it returns the report that turned it off; with
     another device current than the one this process decodes on, it does not run."""
+    with _state_lock:
+        before = _gpu_state.get("self_check")
     ok, why = _gpu_available()                 # records this process's device (and runs the first check) if needed
     with _state_lock:
         dev = _gpu_state.get("device")
@@ -367,6 +369,8 @@ def self_check() -> dict:
     if dev is None:
         return dict(stored) if stored else {"passed": False, "cases": 0, "out_of_memory": False,
                                             "detail": f"GPU path off: {why}"}
+    if stored is not None and stored is not before:
+        return dict(stored)                    # the check _gpu_available() has just run: not run twice
     import cupy as cp
     if cp.cuda.Device().id != dev:
         return {"passed": False, "cases": 0, "out_of_memory": False, "not_run": True,
@@ -428,7 +432,8 @@ def device_report() -> dict:
                      "tier1_lossy_head_on_shared_memory": {
                          "when": (f"largest code-block >= {_decoder.T1_SPLIT_TAIL:g} x the compressed bytes per warp "
                                   "slot (one-per-warp route, Tier-2 on the CPU)"),
-                         "code_blocks": (_decoder.T1_SPLIT_HEAD or
+                         "code_blocks": ("never (EJ2K_T1_SPLIT_HEAD=0)" if _decoder.T1_SPLIT_HEAD == 0 else
+                                         _decoder.T1_SPLIT_HEAD if _decoder.T1_SPLIT_HEAD is not None else
                                          f"8 up to {_decoder.T1_SPLIT_SMALL_CB} code-blocks, else 4")}}
     if ok:
         import cupy as cp

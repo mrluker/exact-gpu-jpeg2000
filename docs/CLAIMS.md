@@ -8,7 +8,8 @@ measurement of an earlier step. Rows are updated at every release. A claim whose
 would be listed under "Pending" and used nowhere; there is none at this release.
 
 **Machine for every row below:** NVIDIA GeForce GTX 1070 (Pascal, sm_61, 8 GB) on PCIe 3.0 x8, Intel Skylake CPU
-(family 6 model 94, 4 cores / 8 threads), Windows 10, CuPy 14.2.0, OpenJPEG 2.5.4 built from source as the reference,
+(family 6 model 94, 4 cores / 8 threads), Windows 10, CuPy 14.2.0, OpenJPEG 2.5.4 built from source as the reference
+(MSVC for x86-64; its disassembly, `dumpbin /disasm`, holds no fused multiply-add instruction),
 nvJPEG2000 0.12.0. One GPU only; nothing has been run on other hardware yet. Each release folder's `run.json` records
 the commit, the driver, the operating system and the GPU of the run.
 
@@ -45,8 +46,14 @@ Results: `bench/results/release20_20261201/`, written by `bench/reproduce.py` on
 
 The commit ids in these docs (8592974 here, 14d9cd2 for the code before the third audit's fixes) are from
 the private development history and do not exist in the public repository. What ties the results to the code is
-the source id in `run.json` (SHA-256 over every file under `src/` and `native/`): `python bench/reproduce.py
---source-id` on this tree must print the `source_id` that `bench/results/release20_20261201/run.json` records.
+the source id in `run.json` (SHA-256 over every file under `src/` and `native/`). Release 20 measured the source of
+0.1.0.dev0. Version 0.1.0 changes one file of it, `src/exact_gpu_jpeg2000/__init__.py`: the version string,
+`device_report()`'s text when `EJ2K_T1_SPLIT_HEAD=0`, and `self_check()` no longer running the check twice when it
+is a process's first call. No decode code changed, so release 20's times and counts stand, and release 21 re-ran
+every identity check on 0.1.0's source (the next section). `python bench/reproduce.py --source-id` on this tree must
+print the `source_id` that `bench/results/release21_20261202/run.json` records; `source_vs_release20.json` in that
+folder lists both sources file by file (each side's lines hash to the `source_id` of its release's `run.json`,
+which `tools/doc_numbers.py` checks).
 
 | id | value | dataset | claim | compared with | source |
 |---|---|---|---|---|---|
@@ -132,6 +139,31 @@ photographs of imagecompression.info in three codings (lossless RGB, lossless 16
 compression rates of one of them, and five Sentinel-2 bands. The photographs are freely redistributable under that
 site's stated terms (not for sale); Sentinel-2 data are open. **WG04** is the 40 DICOM WG04 samples, whose licence
 is not stated: tested and reported in full, never counted in a headline number.
+
+## Version 0.1.0's source (release 21, 2026-12-02)
+
+Results: `bench/results/release21_20261202/`, written by `bench/reproduce.py --stages
+fetch,survey,gate,fuzz,concurrency --fuzz-cases 10000` on the source of version 0.1.0: the data check, OpenJPEG's
+reference decodes, the gates in all 19 modes, the fuzzing and the concurrency gates, on the same machine as release
+20. The benchmarks, the card runs, the memory measurement, the stage profile and the cost of exactness were not
+re-run: they are release 20's, on a source that differs only as `source-v010` says.
+
+| id | value | dataset | claim | compared with | source |
+|---|---|---|---|---|---|
+| source-v010 | 15 / 1 | the library's source | Files under `src/` and `native/` / files that differ from release 20's source (`src/exact_gpu_jpeg2000/__init__.py`) | release 20's `run.json` | `source_vs_release20.json` |
+| gates-v010 | 1148 / 1012 / 136 / 0 / 19 | the gate corpus | As `gates`, on 0.1.0's source: files / identical on the GPU / declined to OpenJPEG / different or failed (in any mode) / gate modes | OpenJPEG 2.5.4, hash of every sample, size and offset | `gates_round.json` |
+| fuzz-v010 | 80000 / 0 | fuzzed seeds | As `fuzz`, on 0.1.0's source: fuzzed inputs / findings | OpenJPEG 2.5.4 | `gates_round.json` |
+| concurrency-v010 | 1080 / 0 | 15 corpus files | As `concurrency`, on 0.1.0's source: decodes / different or failed | OpenJPEG 2.5.4 | `concurrency.json` |
+| concurrency-streams-v010 | 1080 / 0 / 249879 | 15 corpus files | As `concurrency-streams`, on 0.1.0's source: decodes / different or failed / table releases during the run | OpenJPEG 2.5.4 | `concurrency_streams.json` |
+
+### Observed elsewhere, not from these results
+
+- **arm-fp-contract.** "Identical to OpenJPEG 2.5.4" means OpenJPEG built without floating-point contraction. The
+  Mac port measured OpenJPEG 2.5.4 built with clang on an Apple M4: with CMake's Release default
+  (`-ffp-contract=on`) the library holds 92 fused multiply-adds and its samples differ from this project's reference
+  hashes on 474 of the 1,148 gate files, all lossy (9/7); built with `-ffp-contract=off` it matches on all 1,148.
+  Lossless files are unaffected. Source: the Mac port's run on 2026-12-02; its results file will be published with
+  it, and this becomes a row then.
 
 ### Why, in plain words
 

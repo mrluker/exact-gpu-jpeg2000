@@ -190,12 +190,13 @@ CPU where the GPU would have been faster, or the other way round; on the rest nv
 
 | | |
 |---|---|
-| equal to | **OpenJPEG 2.5.4** (libopenjp2) as built with MSVC for x86-64, with its default decoder parameters: all resolutions, all quality layers, any thread count, strict mode; this is how MuPDF and `opj_decompress` call it |
+| equal to | **OpenJPEG 2.5.4** (libopenjp2) built without floating-point contraction (the reference: MSVC for x86-64, whose build has no fused multiply-add instructions; with GCC or Clang, `-ffp-contract=off`), with its default decoder parameters: all resolutions, all quality layers, any thread count, strict mode; this is how MuPDF and `opj_decompress` call it |
 | what is equal | every decoded sample value (`opj_image_t.comps[i].data`, returned in the narrowest type that holds it, or int32); the image box; each component's size, offset, subsampling, precision and signedness |
 | for | Part 1 codestreams (`.j2k`, `.j2c`) and JP2 files (`.jp2`): 5/3 and 9/7, RCT, ICT or none; any tiling and offsets; precincts; code-blocks from 4×4 to 1024×4; all six code-block modes; any number of layers and levels; all five progression orders; SOP and EPH; PLT and TLM; ROI (maxshift); subsampled components; signed or unsigned, 1 to 16 bits tested |
 | declined to OpenJPEG, never approximated | JP2 palettes and channel definitions; packed packet headers (PPM, PPT); progression order changes (POC); unusual tile-part layouts; HTJ2K (Part 15) and Part 2; coordinates of 2^30 or more; a missing SOP marker or a PTERM failure; an int32 overflow where OpenJPEG's own builds differ |
 | rejected | a file OpenJPEG rejects is rejected by both routes (`DecodeError`) |
-| not checked | other OpenJPEG versions (the library warns when the loaded one is not 2.5.4); GCC or Clang builds (with FMA contraction they could change lossy samples); ARM |
+| builds that fuse | a GCC or Clang build with floating-point contraction on (CMake's Release default on ARM: Apple, Graviton, Jetson, Grace) gives other samples on lossy (9/7) files; lossless files are unaffected. On an Apple M4, clang's default build of OpenJPEG 2.5.4 differed from the reference on 474 of the 1,148 gate files, all lossy, and a build with `-ffp-contract=off` matched on all of them (an observation of the Mac port, `docs/CLAIMS.md`) |
+| not checked | other OpenJPEG versions (the library warns when the loaded one is not 2.5.4); GCC builds; Clang on x86-64 |
 
 **How it is tested.** Every release is gated on <!--claim:gates#1-->1148 files (OpenJPEG's conformance and
 non-regression files, the WG04 samples, Sentinel-2 bands and files made from public photos to cover every coding
@@ -250,8 +251,8 @@ ej2k.configure()                                # optional: measure the routing 
 ## Tested configuration
 
 The only one: Windows 10 (64-bit), an NVIDIA GTX 1070 (8 GB, compute capability 6.1), Python 3.12, CuPy 14.2.0
-with the CUDA 12 runtime packages from pip, OpenJPEG 2.5.4 built with MSVC. Nothing in the kernels is specific to
-this card, but other GPUs and Linux have not been run. Version 0.1.0.dev0, not released.
+with the CUDA 12 runtime packages from pip, OpenJPEG 2.5.4 built with MSVC (no floating-point contraction). Nothing in the kernels is specific to
+this card, but other GPUs and Linux have not been run. Version 0.1.0.
 
 ## Credit
 

@@ -192,7 +192,14 @@ def source_id(commit=None):
     """An id of the library's source that survives a squashed history: SHA-256 over the sorted lines "<path> <git blob
     id>" of every file under src/ and native/ (git's blob id is a hash of the content alone). commit=None: the working
     tree (tracked and untracked files, as git would store them; outside a git checkout, the files on disk less those
-    .gitignore leaves out); else that commit's files."""
+    .gitignore leaves out); else that commit's files. Returns the id and the number of files."""
+    lines = source_lines(commit)
+    return hashlib.sha256(("\n".join(lines) + "\n").encode()).hexdigest(), len(lines)
+
+
+def source_lines(commit=None):
+    """The sorted "<path> <git blob id>" lines the source id is the SHA-256 of (run.json keeps them, so two runs'
+    sources can be compared file by file)."""
     if not in_git():
         if commit:
             raise SystemExit("not a git checkout: only the source id of the files on disk can be computed")
@@ -213,7 +220,7 @@ def source_id(commit=None):
         files = [f for f in sorted(set(files)) if os.path.isfile(os.path.join(REPO, f))]
         ids = git("hash-object", "--", *files).stdout.split() if files else []
         lines = sorted(f"{f} {i}" for f, i in zip(files, ids))
-    return hashlib.sha256(("\n".join(lines) + "\n").encode()).hexdigest(), len(lines)
+    return lines
 
 
 def run_record(lib):
@@ -231,6 +238,7 @@ def run_record(lib):
         sid, n = source_id()
         rec.update(commit="no git", uncommitted_changes=None, source_id=sid, source_files=n,
                    source_id_equals_commit=None)
+    rec["source_lines"] = source_lines()
     code = ("import json, sys, numpy, cupy; sys.path.insert(0, %r); import exact_gpu_jpeg2000 as e; "
             "from exact_gpu_jpeg2000 import _openjpeg; rt = cupy.cuda.runtime; p = rt.getDeviceProperties(0); "
             "print(json.dumps(dict(library=e.__version__, numpy=numpy.__version__, cupy=cupy.__version__, "

@@ -576,6 +576,40 @@ def test_dropped_tables_are_not_reused_under_a_queued_kernel():
     assert all(np.array_equal(a, b) for a, b in zip(comps, ref)), "a dropped table was reused under the kernel"
 
 
+# ---------------------------------------------------------------- GPU: the final audit's small points
+
+def test_device_report_shows_split_head_zero():
+    """EJ2K_T1_SPLIT_HEAD=0 (never split) is reported as such, not as the default (0 is falsy)."""
+    real = _decoder.T1_SPLIT_HEAD
+    try:
+        _decoder.T1_SPLIT_HEAD = 0
+        zero = ej2k.device_report()["routes"]["tier1_lossy_head_on_shared_memory"]["code_blocks"]
+        _decoder.T1_SPLIT_HEAD = None
+        default = ej2k.device_report()["routes"]["tier1_lossy_head_on_shared_memory"]["code_blocks"]
+        _decoder.T1_SPLIT_HEAD = 6
+        pinned = ej2k.device_report()["routes"]["tier1_lossy_head_on_shared_memory"]["code_blocks"]
+    finally:
+        _decoder.T1_SPLIT_HEAD = real
+    assert str(zero).startswith("never"), zero
+    assert str(default).startswith("8 up to"), default
+    assert pinned == 6, pinned
+
+
+def test_first_self_check_call_runs_the_check_once():
+    """self_check() as a process's first call runs the check once, not once in _gpu_available() and again after it
+    (a fresh process, so the check has not run yet)."""
+    code = ("import os, sys; os.environ['EJ2K_NO_MEASURE'] = '1'; sys.path.insert(0, %r)\n"
+            "import exact_gpu_jpeg2000 as e\n"
+            "n = [0]; real = e._run_self_check\n"
+            "def counted():\n    n[0] += 1\n    return real()\n"
+            "e._run_self_check = counted\n"
+            "r = e.self_check(); assert r['passed'], r; assert n[0] == 1, n[0]\n"
+            "r = e.self_check(); assert r['passed'], r; assert n[0] == 2, n[0]\n"   # an explicit call runs it again
+            "print('once')\n") % os.path.join(HERE, "..", "src")
+    p = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=600)
+    assert p.returncode == 0 and "once" in p.stdout, p.stdout + p.stderr
+
+
 if __name__ == "__main__":
     # every test runs; a failure prints its name and full traceback (not only the first one), exit code 1 at the end
     import traceback
