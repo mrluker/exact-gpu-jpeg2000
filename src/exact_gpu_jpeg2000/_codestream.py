@@ -159,7 +159,9 @@ def parse_jp2(data: bytes) -> JP2Info:
     """Walk the JP2 boxes as OpenJPEG 2.5.4's opj_jp2_read_header_procedure does (jp2.c), with its state rules:
     the signature box first, the file type box second (nothing in between), jp2h before jp2c; a box of undefined
     length only for jp2c. Anything OpenJPEG rejects raises CodestreamError; anything it reads in a way this
-    parser does not (a second jp2h, a jp2h sub-box outside jp2h after it) raises Unsupported."""
+    parser does not (a second jp2h, a jp2h sub-box outside jp2h) raises Unsupported. OpenJPEG's state after an
+    unknown box is JP2_STATE_UNKNOWN, 0x7fffffff, every bit, its header bit included (jp2.h), so after any unknown
+    box, or the first header box it skips, OpenJPEG applies a header box outside jp2h even before jp2h."""
     info = JP2Info(has_jp2=True)
     o, n = 0, len(data)
     state = 0
@@ -206,9 +208,7 @@ def parse_jp2(data: bytes) -> JP2Info:
             _parse_jp2h(body, info)
             state |= _ST_HDR
         elif tbox in _JP2H_SUBBOXES:
-            if state & _ST_HDR:
-                raise Unsupported(f"{tbox.decode('latin-1')!r} box outside jp2h (OpenJPEG applies it)")
-            state |= _ST_UNKNOWN               # skipped by OpenJPEG, with a warning
+            raise Unsupported(f"{tbox.decode('latin-1')!r} box outside jp2h (OpenJPEG may apply it)")
         else:
             if not state & _ST_SIG:
                 raise CodestreamError("first box is not the JP2 signature (OpenJPEG fails)")

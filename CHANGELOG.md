@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1 (2026-12-03)
+
+A fix for crafted JP2 files only. In a JP2 file whose palette boxes (pclr and cmap) sit outside the jp2h box,
+after a box OpenJPEG does not know (a free box, say), OpenJPEG 2.5.4 still applies the palette, while the GPU path
+skipped it, so `decode()` could return the codestream's own components where OpenJPEG returns the palette's (a
+different number of components, and different samples). Such a file now goes to OpenJPEG, as does any file with a
+header box outside jp2h. No ordinary file was affected: none of the 58 JP2 files of the test corpus that OpenJPEG
+decodes is decoded differently. The memory size guard for the CPU route comes with the next release.
+
 ## 0.1.0 (2026-12-02)
 
 The first public version: a JPEG 2000 decoder for NVIDIA GPUs whose samples equal OpenJPEG 2.5.4's, lossless (5/3)

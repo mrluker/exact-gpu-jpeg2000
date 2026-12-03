@@ -255,7 +255,7 @@ ej2k.configure()                                # optional: measure the routing 
 
 The only one: Windows 10 (64-bit), an NVIDIA GTX 1070 (8 GB, compute capability 6.1), Python 3.12, CuPy 14.2.0
 with the CUDA 12 runtime packages from pip, OpenJPEG 2.5.4 built with MSVC (no floating-point contraction). Nothing in the kernels is specific to
-this card, but other GPUs and Linux have not been run. Version 0.1.0.
+this card, but other GPUs and Linux have not been run. Version 0.1.1.
 
 ## Credit
 

@@ -24,7 +24,7 @@ import numpy as np
 from . import _codestream, _openjpeg
 from ._codestream import CodestreamError, Unsupported
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["decode", "decode_batch", "decode_cpu", "Image", "DecodeError", "device_report", "self_check",
            "configure", "clear_caches"]
 

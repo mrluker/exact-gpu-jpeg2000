@@ -668,7 +668,7 @@ MEASURE = re.compile(r"(?<![\w.#/:-])(\d[\d,]*(?:\.\d+)?)\s?(ms|s|GB/s|MB/s|MP/s
 NOT_CLAIMS = {
     "5%": "the margin that makes a win a near tie (won-open-close)", "2.5.4": "OpenJPEG's version", "0.12.0": "nvJPEG2000's version", "0.12": "nvJPEG2000's version",
     "3.12": "Python's version", "14.2.0": "CuPy's version", "6.1": "compute capability",
-    "0.8": "EJ2K_GPU_BUDGET's default", "80%": "EJ2K_GPU_BUDGET's default", "0.1.0": "this version",
+    "0.8": "EJ2K_GPU_BUDGET's default", "80%": "EJ2K_GPU_BUDGET's default", "0.1.0": "the first version", "0.1.1": "this version",
     "15%": "an earlier routing margin (a parameter)", "3.0": "the PCIe generation",
     "4.0": "a licence version (CC BY 4.0)",
     "2 s": "bench.py's rule: a CPU decode over 2 s is timed once",
