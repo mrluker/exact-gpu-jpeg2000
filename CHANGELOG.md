@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.3 (2026-12-04)
+
+A fix for crafted files only. A header claiming thousands of components (49 KB of header for 16,384
+components) cost tens of seconds of CPU in the GPU path, which builds its layout per component in Python,
+before the file went to OpenJPEG anyway. The GPU path now leaves any file with more than 512 components, or more
+than 16,384 components counted over all tiles, to OpenJPEG at once (in about 0.1 s for that header). Real files
+have far fewer: the test corpus's most is 257 components, and of its 7,304 files only 2 are over these limits,
+both already declined.
+
 ## 0.1.2 (2026-12-03)
 
 Two fixes for crafted files only. In JP2 files: when a decode ends, OpenJPEG 2.5.4 reads the boxes that follow the

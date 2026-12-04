@@ -462,6 +462,18 @@ def support_check(jp, cs):
                 raise Unsupported("MCT over components with different wavelets")
             if len({tc.comps[i].numres for i in range(3)}) != 1:
                 raise Unsupported("MCT over components with different resolution counts (OpenJPEG fails the tile)")
+    # last, after every other reason and before any table is built: the GPU layout is built per tile, component,
+    # resolution and band in Python, so a few header bytes claiming thousands of components cost tens of seconds there
+    # (49,245 bytes, 16,384 components: about 40 s) before the file reached OpenJPEG anyway
+    if cs.ncomp > MAX_COMPONENTS or cs.ncomp * ntiles > MAX_TILE_COMPONENTS:
+        raise Unsupported(f"{cs.ncomp} components x {ntiles} tile(s): more than the GPU path takes "
+                          f"({MAX_COMPONENTS} components, {MAX_TILE_COMPONENTS} tile-components)")
+
+
+# Real files have far fewer: the test corpus's most is 257 components (a conformance file) and, among files the GPU
+# path decodes, 5,772 tile-components or fewer.
+MAX_COMPONENTS = 512
+MAX_TILE_COMPONENTS = 16384
 
 
 def _tgt_nodes(cw, ch):
