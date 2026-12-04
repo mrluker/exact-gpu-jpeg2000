@@ -2,9 +2,10 @@
 never in the repo). Step 4, 2026-11-29.
 
 python fmad_cost.py <variant> <out.json> <file> [<file> ...]
-variant: exact   the shipped build (--fmad=false, explicit __fadd_rn/__fmul_rn/__fsub_rn)
+variant: exact   the shipped build (_arith.NVRTC_OPTIONS: --fmad=false, explicit __fadd_rn/__fmul_rn/__fsub_rn)
          fmad    --fmad=true only (the explicit _rn intrinsics still forbid contraction, so little should change)
          fmad_ops --fmad=true and the _rn intrinsics replaced by plain + - *, so NVRTC may fuse them into FMAs
+         ftz     --ftz=true (subnormals flushed, as every build before 0.1.4 was: CuPy's RawModule forced it)
 Per file: decode_gpu median of 9 after a warm-up, the summed GPU time of each kernel (CUDA events, synchronised per
 launch), and whether the samples still equal OpenJPEG's (with the largest difference if not).
 """
@@ -22,23 +23,26 @@ import numpy as np                                           # noqa: E402
 import cupy as cp                                            # noqa: E402
 
 variant, dst, files = sys.argv[1], sys.argv[2], sys.argv[3:]
-_Raw = cp.RawModule
+from exact_gpu_jpeg2000 import _arith                        # noqa: E402
+_compile = _arith.compile_module
 PRE = ("__device__ __forceinline__ float ej_add(float a, float b) { return a + b; }\n"
        "__device__ __forceinline__ float ej_sub(float a, float b) { return a - b; }\n"
        "__device__ __forceinline__ float ej_mul(float a, float b) { return a * b; }\n")
 
 
-def raw(code=None, options=(), **k):
+def raw(code, options=_arith.NVRTC_OPTIONS):
     if variant in ("fmad", "fmad_ops"):
         options = tuple("--fmad=true" if o == "--fmad=false" else o for o in options)
+    if variant == "ftz":
+        options = tuple("--ftz=true" if o == "--ftz=false" else o for o in options)
     if variant == "fmad_ops":
         code = PRE + code.replace("__fadd_rn(", "ej_add(").replace("__fsub_rn(", "ej_sub(").replace("__fmul_rn(",
                                                                                                    "ej_mul(")
     print("NVRTC options:", options, flush=True)
-    return _Raw(code=code, options=options, **k)
+    return _compile(code, options)
 
 
-cp.RawModule = raw
+_arith.compile_module = raw
 from exact_gpu_jpeg2000 import _decoder, _openjpeg          # noqa: E402
 
 kern = {}

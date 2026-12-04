@@ -41,6 +41,17 @@ its samples were no longer OpenJPEG's. On a lossy 16 MP crop the fused build's m
 ([white paper, section 2.3](docs/white-paper.md#23-the-97-path-bit-for-bit)). The other things exactness dictates
 (OpenJPEG's order of operations, the declines) were not timed apart.
 
+Big cards gave the same answer. On a rented NVIDIA GeForce RTX 5090 (170 multiprocessors) and an A100-SXM4-80GB (108),
+driver 595.112.07, the exact build decoded the lossy 39 MP photo in <!--claim:exact-cost-5090-39mp#1-->19.3 ms against
+<!--claim:exact-cost-5090-39mp#3-->20.5 ms for the fused build on the RTX 5090, and in <!--claim:exact-cost-a100-39mp#1-->36 ms against
+<!--claim:exact-cost-a100-39mp#3-->36.3 ms on the A100. The 9/7 kernels themselves took <!--claim:exact-cost-5090-39mp-spread#3-->2.2 against
+<!--claim:exact-cost-5090-39mp-spread#4-->2.2 ms and <!--claim:exact-cost-a100-39mp-spread#3-->3.52 against <!--claim:exact-cost-a100-39mp-spread#4-->3.49 ms. Over the lossy 4, 16 and 39 MP files on both cards, the two builds'
+9/7 kernel times differed by at most <!--claim:exact-cost-bigcards#1-->0.04 ms. The fused build's median decode time lay inside the exact build's own
+run-to-run spread in <!--claim:exact-cost-bigcards#2-->5 of <!--claim:exact-cost-bigcards#3-->6 cases, faster on some files and slower on others, and its samples were again
+not OpenJPEG's ([CLAIMS.md](docs/CLAIMS.md), exact-cost-5090-*, exact-cost-a100-*). These runs used the development
+build, whose 9/7 and colour-transform kernels and compile options are this release's. Lossless decoding, Tier-1 and
+Tier-2 are integer arithmetic, which every correct decoder computes the same, so exactness costs nothing there.
+
 ## Main results (public data)
 
 <!-- main-table:start -->
@@ -260,7 +271,8 @@ ej2k.configure()                                # optional: measure the routing 
 
 The only one: Windows 10 (64-bit), an NVIDIA GTX 1070 (8 GB, compute capability 6.1), Python 3.12, CuPy 14.2.0
 with the CUDA 12 runtime packages from pip, OpenJPEG 2.5.4 built with MSVC (no floating-point contraction). Nothing in the kernels is specific to
-this card, but other GPUs and Linux have not been run. Version 0.1.3.
+this card, but other GPUs and Linux have not been run with this version's gates (the development build's speed
+measurements on an RTX 5090 and an A100 under Linux are above). Version 0.1.4.
 
 ## Credit
 

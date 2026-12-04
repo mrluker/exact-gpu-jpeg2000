@@ -18,7 +18,7 @@ from . import _env
 import numpy as np
 
 from . import _codestream as csp
-from . import _geometry, _native, _packets
+from . import _arith, _geometry, _native, _packets
 from ._codestream import CodestreamError, Unsupported
 
 ERR_NAMES = {
@@ -194,6 +194,13 @@ class GpuImage:
 _mod = None
 _mod_lock = threading.Lock()
 _pinned = threading.local()
+# The arithmetic check's verdict (_arith.py), set once per process before the first GPU decode: False sends 9/7
+# (lossy) files to OpenJPEG; None (not run, e.g. EJ2K_SELFCHECK=0) and True leave them on the GPU.
+ARITH_OK = None
+# Tests only (tests/test_tiny.py): callables applied at points of a decode; never set in use.
+#   "halfstep": f(device float32 array of 0.5 * step per code-block) -> array used instead
+#   "before_dwt", "before_finish": f(buffer, geometry) on the int32 buffer of samples / float bits, in place
+_INJECT = None
 GATHER_KEEP_MB = _env.num("EJ2K_GATHER_KEEP_MB", 256, int, 0)
 
 
@@ -403,12 +410,14 @@ def _module():
             tag = '#include "_t2_core.h"'
             k = src.index(tag)
             src = src[:k] + t2core + src[k + len(tag):].replace(tag, "")
-            # --fmad=false: no multiply-add contraction anywhere (the 9/7 also uses explicit __fadd_rn/__fmul_rn)
-            # extra options for tuning only: any that would change float arithmetic are dropped
+            # _arith.NVRTC_OPTIONS: --fmad=false (no multiply-add contraction; the 9/7 also uses explicit
+            # __fadd_rn/__fmul_rn), --ftz=false (subnormals kept, as in OpenJPEG), IEEE division and square root;
+            # compiled by _arith.compile_module, as CuPy's RawModule would append -ftz=true (0.1.3 and earlier did).
+            # Extra options for tuning only: any that would change float arithmetic are dropped.
             extra = [o for o in os.environ.get("EJ2K_NVRTC_OPTS", "").split()
                      if o and not o.lstrip("-").startswith(("fmad", "use_fast_math", "ftz", "prec-div", "prec-sqrt"))]
-            opts = ("--std=c++14",) + tuple(extra) + ("--fmad=false",)
-            _mod = cp.RawModule(code=src, options=opts, name_expressions=None)
+            opts = _arith.NVRTC_OPTIONS[:1] + tuple(extra) + _arith.NVRTC_OPTIONS[1:]
+            _mod = _arith.compile_module(src, opts)
         return _mod
 
 
@@ -448,6 +457,9 @@ def support_check(jp, cs):
         for c, st in enumerate(tc.comps):
             if st.cblk_style & 0xC0:
                 raise Unsupported("HTJ2K code-blocks")
+            if st.transform == 0 and ARITH_OK is False:
+                raise Unsupported("9/7: the arithmetic check failed with this GPU, driver and compiler "
+                                  "(device_report()['arithmetic_check'])")
             q = tc.quants[c]
             if q.style != 1 and len(q.steps) < 3 * (st.numres - 1) + 1:
                 raise Unsupported("fewer quantization exponents than bands")
@@ -1213,14 +1225,20 @@ def _run_body(prep, mk, t1_route=None, dtype="narrow"):
         keys = (xs.asarray(cb_h), xs.asarray(cb_w), nbps.astype(np.int64), -passes.astype(np.int64))
         cb_order = xs.lexsort(xs.stack(keys)) if ncb else xs.zeros(0, np.int64)
     d_halfstep = _dev(g, "halfstep", lambda: _f32dev(prep.halfstep))
+    if _INJECT is not None and "halfstep" in _INJECT:
+        d_halfstep = _INJECT["halfstep"](d_halfstep)
     _tier1(mod, ncb, cb_order, use_native, i32, i64, cb_w, cb_h, g, cb_numbps, cb_numsegs, seg0, seg_len, seg_passes,
            cb_dst, gathered, styles, cbtc, cb_out, out, err, d_halfstep, nbps, passes, t1_route, h_cb_bytes)
     mk.mark("t1")
+    if _INJECT is not None and "before_dwt" in _INJECT:
+        _INJECT["before_dwt"](out, g)
 
     # ---- inverse DWT: for each level index, every tile component with that level, rows then columns; the 5/3 for
     # reversible tile components, the 9/7 (float) for irreversible ones
     out = _idwt(mod, g, prep.tc_res0, ntc, out, i32, i64, err)
     mk.mark("dwt")
+    if _INJECT is not None and "before_finish" in _INJECT:
+        _INJECT["before_finish"](out, g)
 
     # ---- MCT, DC shift, clamp, copy into each image's components (opj_j2k_update_image_data)
     C = prep.comp

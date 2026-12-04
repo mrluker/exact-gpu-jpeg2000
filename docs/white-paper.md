@@ -637,8 +637,8 @@ Release `release20_20261201`; images per second, 64 different crops per size in 
 ### 4.4 Cold starts
 
 The tables are for a warm layout (the same file decoded before). In a fresh process the import of CuPy and the
-library, the loading of the kernels from CuPy's cache, the self-check and the first decode of each new layout add
-to the first call; `bench/first_call.py` measures them. Compiling the kernels the first time on a machine was not
+library, the loading of the kernels from the library's own cache (`kernels/` in the settings folder), the arithmetic
+check (cached once per toolchain), the self-check and the first decode of each new layout add to the first call; `bench/first_call.py` measures them. Compiling the kernels the first time on a machine was not
 timed.
 
 ### 4.5 Where the time goes

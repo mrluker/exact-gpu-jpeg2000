@@ -24,7 +24,7 @@ import numpy as np
 from . import _codestream, _openjpeg, _tpindex
 from ._codestream import CodestreamError, Unsupported
 
-__version__ = "0.1.3"
+__version__ = "0.1.4"
 __all__ = ["decode", "decode_batch", "decode_cpu", "Image", "DecodeError", "device_report", "self_check",
            "configure", "clear_caches"]
 
@@ -303,6 +303,18 @@ def _gpu_available():
                 _gpu_state["no_device"] = _gpu_state["why"]     # (the CPU route then skips its upload)
             return False, _gpu_state["why"]
         if os.environ.get("EJ2K_SELFCHECK", "1") != "0":
+            from . import _arith, _decoder
+            try:                                 # the float arithmetic, keyed on the toolchain (cached)
+                arith = _arith.cached()
+            except Exception as e:  # noqa: BLE001
+                arith = {"passed": False, "cases": 0, "detail": f"arithmetic check raised {type(e).__name__}: {e}"}
+            _gpu_state["arithmetic_check"] = arith
+            _decoder.ARITH_OK = bool(arith.get("passed"))
+            if not arith.get("passed") and not _gpu_state.get("arith_warned"):
+                _gpu_state["arith_warned"] = True        # (once: the self-check may be retried after an out-of-memory)
+                import warnings
+                warnings.warn("exact_gpu_jpeg2000: 9/7 (lossy) files go to OpenJPEG: the arithmetic check failed "
+                              "(device_report()['arithmetic_check'])", RuntimeWarning, stacklevel=3)
             try:
                 rep = _run_self_check()
             except Exception as e:  # noqa: BLE001
@@ -349,7 +361,8 @@ def _run_self_check() -> dict:
             if "OutOfMemory" in type(e).__name__ or (isinstance(e, Unsupported) and "GPU memory" in str(e)):
                 oom = True                       # not enough memory now: not a fault; checked again later
             results.append((name, False, f"{type(e).__name__}: {e}"))
-    cases = [(name, sha, base64.b64decode(b64)) for name, _n, sha, b64 in _selfcheck_data.CASES]
+    cases = [(name, sha, base64.b64decode(b64)) for name, _n, sha, b64 in _selfcheck_data.CASES
+             if not (_decoder.ARITH_OK is False and "_97" in name)]     # 9/7 goes to OpenJPEG then
     for name, sha, data in cases:
         for route in _decoder.T1_ROUTES:
             attempt(f"{name} ({route}-memory Tier-1)", lambda: _decoder.decode_gpu(data, t1_route=route), sha)
@@ -411,6 +424,7 @@ def device_report() -> dict:
     ok, why = _gpu_available()
     rep["gpu_path"] = "on" if ok else f"off: {why}"
     rep["self_check"] = _gpu_state.get("self_check")
+    rep["arithmetic_check"] = _gpu_state.get("arithmetic_check")
     from . import _decoder, _native
     rep["tier2"], rep["tier2_why"] = _decoder.tier2_route()
     rep["tier2_threads"] = (f"up to {_native.T2_THREADS} for the tiles of a multi-tile image"

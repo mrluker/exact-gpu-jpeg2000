@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.4 (2026-12-04)
+
+0.1.3 and earlier compiled the 9/7 and colour-transform kernels with subnormals flushed to zero (CuPy adds
+`-ftz=true`). No valid file, gate or fuzz case was affected, but a crafted file could in principle have differed from
+OpenJPEG. 0.1.4 keeps subnormals, as OpenJPEG does: every kernel is compiled with `--fmad=false --ftz=false
+--prec-div=true --prec-sqrt=true` through NVRTC directly, and the compiled kernels are kept in the settings folder
+(`kernels/`). Before the first GPU decode of a process, the library now also checks the GPU's float arithmetic
+against OpenJPEG's on 65,536 cases (cached under a key of the CUDA driver API version, the NVRTC version, the compute
+capability, the compile options and the check's own source hash), with canaries that a build which fuses
+multiply-adds, flushes subnormals or divides approximately fails; if the check fails, 9/7 (lossy) files go to
+OpenJPEG, with the reason in `device_report()["arithmetic_check"]`, and 5/3 (lossless) files stay on the GPU.
+`EJ2K_SELFCHECK=0` skips this check too, and then 9/7 files stay on the GPU.
+`tests/test_arith.py` covers the check and that fallback; `tests/test_tiny.py` injects tiny and subnormal values
+into a decode and checks the samples still equal OpenJPEG's.
+
 ## 0.1.3 (2026-12-04)
 
 A fix for crafted files only. A header claiming thousands of components (49 KB of header for 16,384

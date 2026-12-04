@@ -1,0 +1,12 @@
+{
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "architecture": "Blackwell, sm_120, 32 GB, 170 multiprocessors",
+ "nvidia_smi": "NVIDIA GeForce RTX 5090, 595.112.07, P8, 3090 MHz, 575.00 W, 41",
+ "driver": "595.112.07",
+ "cpus": "12 CPUs (cgroup quota), RunPod container",
+ "date": "2026-12-04 15:01-15:22 UTC",
+ "source": "the development build: private commit c2a4c9ff7ee94234971a750b53e5528717a19ed8 (tree 979e6d5ebbc76a100b3311dcd4c8823e6b660cf7), whose 9/7 and colour-transform kernels and compile options (--fmad=false --ftz=false --prec-div=true --prec-sqrt=true, through NVRTC directly) are 0.1.4's",
+ "how": "bench/fmad_cost.py per variant, interleaved exact / fmad / fmad_ops / exact / fmad_ops / fmad / exact; each run: decode_gpu median of 9 after a warm-up, per kernel GPU time, samples against OpenJPEG 2.5.4 built without fast-math and without floating-point contraction (CMAKE_BUILD_TYPE=None, -O3 -ffp-contract=off)",
+ "result_tarball": "perf_v5_20261204_1522.tar.gz",
+ "result_tarball_sha256": "85165a85ca2d08e96675a2bf09bd244aa7c7811b599d51136e4e47a7dec0b19d"
+}

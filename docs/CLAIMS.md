@@ -10,8 +10,8 @@ would be listed under "Pending" and used nowhere; there is none at this release.
 **Machine for every row below:** NVIDIA GeForce GTX 1070 (Pascal, sm_61, 8 GB) on PCIe 3.0 x8, Intel Skylake CPU
 (family 6 model 94, 4 cores / 8 threads), Windows 10, CuPy 14.2.0, OpenJPEG 2.5.4 built from source as the reference
 (MSVC for x86-64; its disassembly, `dumpbin /disasm`, holds no fused multiply-add instruction),
-nvJPEG2000 0.12.0. One GPU only; nothing has been run on other hardware yet. Each release folder's `run.json` records
-the commit, the driver, the operating system and the GPU of the run.
+nvJPEG2000 0.12.0. One GPU only, except the rows of "Rented big cards" below (an RTX 5090 and an A100). Each release
+folder's `run.json` records the commit, the driver, the operating system and the GPU of the run.
 
 **How times are taken:** from the file's bytes in host memory to the decoded samples; "GPU" means the result is left
 in GPU memory, "to host" means it is copied to host memory as NumPy arrays (nvJPEG2000's output by the same code).
@@ -218,3 +218,35 @@ re-run: they are release 20's, on a source that differs only as `source-v010` sa
 - **route-totals.** `decode()` predicts the fastest route from the image's header; the sum over every benchmark file
   shows what the prediction costs against always choosing right, and route-per-file the same file by file (a
   sum is dominated by the large files, where every route choice is the GPU).
+
+## Rented big cards (2026-12-04)
+
+Results: `bench/results/bigcards_20261204/rtx5090/` and `.../a100/`, each with its `run.json`: an NVIDIA GeForce RTX
+5090 (Blackwell, sm_120, 170 multiprocessors; 12 CPUs of a RunPod container) and an NVIDIA A100-SXM4-80GB (Ampere,
+sm_80, 108 multiprocessors; 27 CPUs on the GPU's NUMA node), driver 595.112.07, Linux, CUDA 12 toolkit wheels, CuPy
+14.2.0, the reference OpenJPEG 2.5.4 built without fast-math and without floating-point contraction
+(`CMAKE_BUILD_TYPE=None`, `-O3 -ffp-contract=off`). `bench/fmad_cost.py`, one run per build, interleaved exact /
+fmad / fmad_ops / exact / fmad_ops / fmad / exact; each run is the median of 9 decodes after a warm-up. These runs
+used the development build (private commits, named in `run.json`), whose 9/7 and colour-transform kernels are 0.1.4's,
+unchanged, compiled with the same options as 0.1.4: `--fmad=false --ftz=false --prec-div=true --prec-sqrt=true`
+through NVRTC directly (0.1.3 and earlier compiled through CuPy's RawModule, which adds `-ftz=true`).
+
+| id | value | dataset | claim | compared with | source |
+|---|---|---|---|---|---|
+| exact-cost-5090-39mp | 19.3 / 21.3 / 20.5 / off by 1 | public general set | RTX 5090, lossy 39 MP photo: ms per GPU decode of the exact build / `--fmad=true` alone (same arithmetic) / fused multiply-adds allowed, and that build's samples against OpenJPEG's (medians of the runs) | the same source built three ways | `bigcards_20261204/rtx5090/fmad_cost.json` |
+| exact-cost-5090-16mp | 13.1 / 12.3 / 12.7 / off by 1 | public general set | The same for a lossy 16 MP crop | same | same |
+| exact-cost-5090-4mp | 6.8 / 6.8 / 6.7 / off by 1 | public general set | The same for a lossy 4 MP crop | same | same |
+| exact-cost-5090-39mp-spread | 19.2 / 20.6 / 2.2 / 2.2 | public general set | RTX 5090, 39 MP photo: the exact build's own runs, fastest / slowest (ms); the summed 9/7 kernel time (ms), exact / fused | same | same |
+| exact-cost-a100-39mp | 36 / 32.1 / 36.3 / off by 1 | public general set | A100, lossy 39 MP photo, as exact-cost-5090-39mp | same | `bigcards_20261204/a100/fmad_cost.json` |
+| exact-cost-a100-16mp | 23.3 / 20.3 / 20.3 / off by 1 | public general set | The same for the 16 MP crop | same | same |
+| exact-cost-a100-4mp | 13 / 13 / 12.9 / off by 1 | public general set | The same for the 4 MP crop | same | same |
+| exact-cost-a100-39mp-spread | 35.5 / 36.4 / 3.52 / 3.49 | public general set | A100, 39 MP photo: the exact build's own runs, fastest / slowest (ms); the summed 9/7 kernel time (ms), exact / fused | same | same |
+| exact-cost-bigcards | 0.04 / 5 / 6 | public general set | Both cards, the three lossy files: the largest difference of the summed 9/7 kernel time, exact against fused (ms, medians) / file and card pairs whose fused median decode time lies inside the exact build's fastest-to-slowest runs / pairs | same | both `fmad_cost.json` |
+
+- **exact-cost-5090-\*, exact-cost-a100-\*, exact-cost-bigcards.** The 9/7 kernels, the only code that fusing changes,
+  took the same time in both builds on both cards (at most 0.04 ms apart). The whole-decode medians moved both ways
+  by more than that: Tier-1 and the host side vary from run to run, and the A100's 16 MP crop shows it best: the
+  exact build's own three runs spread from 20.1 to 24 ms. The one pair outside that spread is the RTX 5090's 4 MP
+  crop, where the fused median was 0.1 ms below the exact build's fastest run. The control build (`--fmad=true`
+  alone, the same arithmetic as the exact one) moved as much as the fused one: on the A100's 39 MP photo it was
+  the fastest of the three. Exactness costs no measurable speed on these cards either.

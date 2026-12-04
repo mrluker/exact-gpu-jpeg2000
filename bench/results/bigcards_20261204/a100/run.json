@@ -1,0 +1,12 @@
+{
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "architecture": "Ampere, sm_80, 80 GB, 108 multiprocessors",
+ "nvidia_smi": "NVIDIA A100-SXM4-80GB, 595.112.07, P0, 1410 MHz, 400.00 W, 27",
+ "driver": "595.112.07",
+ "cpus": "27 CPUs (cgroup quota) on the GPU's NUMA node, RunPod container",
+ "date": "2026-12-04 15:41-16:11 UTC",
+ "source": "the development build: private commit e0478222da0797db457424168066d09468e02532 (tree 952599b189fa9aba1aa48053ead2e625a2c7bf6b), whose 9/7 and colour-transform kernels and compile options (--fmad=false --ftz=false --prec-div=true --prec-sqrt=true, through NVRTC directly) are 0.1.4's",
+ "how": "bench/fmad_cost.py per variant, interleaved exact / fmad / fmad_ops / exact / fmad_ops / fmad / exact; each run: decode_gpu median of 9 after a warm-up, per kernel GPU time, samples against OpenJPEG 2.5.4 built without fast-math and without floating-point contraction (CMAKE_BUILD_TYPE=None, -O3 -ffp-contract=off)",
+ "result_tarball": "perf_v6_20261204_1611.tar.gz",
+ "result_tarball_sha256": "1080fc6d45adefc5af08fad7268ef54708da1b7686b4a41e8b035892e3489442"
+}

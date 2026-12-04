@@ -384,11 +384,20 @@ def own(name, fallback):
     return p if os.path.isfile(p) else os.path.join(RES, fallback, name)
 
 
-def fmad_cost(name):
+BIG = "bigcards_20261204"         # RTX 5090 and A100 rentals: the development build's fmad_cost runs (run.json)
+BIG_FILES = ("ladder/ladder-Y-rgb8/big_building.j2k", "sizes/Y-rgb8/16MP.j2k", "sizes/Y-rgb8/4MP.j2k")
+
+
+def fmad_runs(folder=None):
+    p = os.path.join(RES, folder, "fmad_cost.json") if folder else own("fmad_cost.json", FMAD)
+    return json.load(open(p))["runs"]
+
+
+def fmad_cost(name, folder=None):
     """Lossy decode, ms (median of the runs): the shipped build / --fmad=true alone (the same arithmetic: a control) /
     fused multiply-adds allowed, and whether that last build's samples were still OpenJPEG's ("off by n" if not)."""
     import statistics as st
-    runs = json.load(open(own("fmad_cost.json", FMAD)))["runs"]
+    runs = fmad_runs(folder)
     t, diff = {}, 0
     for r in runs:
         for f in r["files"]:
@@ -400,11 +409,11 @@ def fmad_cost(name):
             f"off by {diff}" if diff else "identical")
 
 
-def fmad_spread(name):
+def fmad_spread(name, folder=None):
     """The file of fmad_cost(name) whose fused build's median moved more than the control's: the shipped build's own
     runs, fastest / slowest (ms), and the summed time of the 9/7 kernels (ms, median of the runs), shipped / fused."""
     import statistics as st
-    runs = json.load(open(own("fmad_cost.json", FMAD)))["runs"]
+    runs = fmad_runs(folder)
     t, k = {}, {}
     for r in runs:
         for f in r["files"]:
@@ -413,6 +422,26 @@ def fmad_spread(name):
                 k.setdefault(r["variant"], []).append(sum(v for n, v in f["kernels_ms"].items() if "97" in n))
     return (round(min(t["exact"]), 1), round(max(t["exact"]), 1), round(st.median(k["exact"]), 2),
             round(st.median(k["fmad_ops"]), 2))
+
+
+def fmad_bigcards():
+    """RTX 5090 and A100, the three lossy files each: the largest difference between the shipped and the fused build's
+    summed 9/7 kernel time (ms, medians) / the file and card pairs whose fused whole-decode median lies inside the
+    shipped build's own fastest-to-slowest runs / the pairs."""
+    import statistics as st
+    worst, inside, pairs = 0.0, 0, 0
+    for card in ("rtx5090", "a100"):
+        for name in BIG_FILES:
+            t, k = {}, {}
+            for r in fmad_runs(f"{BIG}/{card}"):
+                for f in r["files"]:
+                    if f["file"].replace("\\", "/").endswith(name):
+                        t.setdefault(r["variant"], []).append(f["ms"])
+                        k.setdefault(r["variant"], []).append(sum(v for n, v in f["kernels_ms"].items() if "97" in n))
+            worst = max(worst, abs(st.median(k["exact"]) - st.median(k["fmad_ops"])))
+            inside += min(t["exact"]) <= st.median(t["fmad_ops"]) <= max(t["exact"])
+            pairs += 1
+    return round(worst, 2), inside, pairs
 
 
 def her(name):
@@ -544,6 +573,15 @@ CLAIMS = {
     "exact-cost-4mp": lambda: fmad_cost("sizes/Y-rgb8/4MP.j2k"),
     "exact-cost-16mp": lambda: fmad_cost("sizes/Y-rgb8/16MP.j2k"),
     "exact-cost-16mp-spread": lambda: fmad_spread("sizes/Y-rgb8/16MP.j2k"),
+    "exact-cost-5090-39mp": lambda: fmad_cost(BIG_FILES[0], f"{BIG}/rtx5090"),
+    "exact-cost-5090-16mp": lambda: fmad_cost(BIG_FILES[1], f"{BIG}/rtx5090"),
+    "exact-cost-5090-4mp": lambda: fmad_cost(BIG_FILES[2], f"{BIG}/rtx5090"),
+    "exact-cost-5090-39mp-spread": lambda: fmad_spread(BIG_FILES[0], f"{BIG}/rtx5090"),
+    "exact-cost-a100-39mp": lambda: fmad_cost(BIG_FILES[0], f"{BIG}/a100"),
+    "exact-cost-a100-16mp": lambda: fmad_cost(BIG_FILES[1], f"{BIG}/a100"),
+    "exact-cost-a100-4mp": lambda: fmad_cost(BIG_FILES[2], f"{BIG}/a100"),
+    "exact-cost-a100-39mp-spread": lambda: fmad_spread(BIG_FILES[0], f"{BIG}/a100"),
+    "exact-cost-bigcards": fmad_bigcards,
     "lossy-16mp-host": lambda: (ms(CURRENT, ("sizes-lossy", "16MP.j2k"), GH), ms(CURRENT, ("sizes-lossy", "16MP.j2k"), NH)),
     "gates": gates,
     "fuzz": fuzz,
@@ -668,7 +706,7 @@ MEASURE = re.compile(r"(?<![\w.#/:-])(\d[\d,]*(?:\.\d+)?)\s?(ms|s|GB/s|MB/s|MP/s
 NOT_CLAIMS = {
     "5%": "the margin that makes a win a near tie (won-open-close)", "2.5.4": "OpenJPEG's version", "0.12.0": "nvJPEG2000's version", "0.12": "nvJPEG2000's version",
     "3.12": "Python's version", "14.2.0": "CuPy's version", "6.1": "compute capability",
-    "0.8": "EJ2K_GPU_BUDGET's default", "80%": "EJ2K_GPU_BUDGET's default", "0.1.0": "the first version", "0.1.1": "a patch version", "0.1.2": "a patch version", "0.1.3": "this version",
+    "0.8": "EJ2K_GPU_BUDGET's default", "80%": "EJ2K_GPU_BUDGET's default", "0.1.0": "the first version", "0.1.1": "a patch version", "0.1.2": "a patch version", "0.1.3": "a patch version", "0.1.4": "this version",
     "15%": "an earlier routing margin (a parameter)", "3.0": "the PCIe generation",
     "4.0": "a licence version (CC BY 4.0)",
     "2 s": "bench.py's rule: a CPU decode over 2 s is timed once",
