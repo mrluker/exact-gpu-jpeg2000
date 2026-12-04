@@ -2,6 +2,9 @@
 
 **A JPEG 2000 decoder for NVIDIA GPUs whose output is identical to OpenJPEG's.**
 
+On a Mac? [exact-jpeg2000-metal](https://github.com/mrluker/exact-jpeg2000-metal) is the version for Apple GPUs
+(Metal), held to the same reference: OpenJPEG 2.5.4 built without floating-point contraction.
+
 Every decoded sample, lossless
 (5/3) and lossy (9/7), equals what OpenJPEG 2.5.4 returns, bit for bit. Our public benchmark set has 77 files: 14
 photographs in three codings, 30 crops and compression rates of one of them, and 5 Sentinel-2 bands. Every one
@@ -251,6 +254,7 @@ ej2k.configure()                                # optional: measure the routing 
 - [Data sets, sources, licences and hashes](docs/DATASETS.md); [claims and their evidence](docs/CLAIMS.md).
 - [Reporting a bug or a security problem](SECURITY.md), [contributing](CONTRIBUTING.md), [changes](CHANGELOG.md).
 - [White paper](docs/white-paper.md): the design, the evidence and the measurements.
+- For Apple GPUs: [exact-jpeg2000-metal](https://github.com/mrluker/exact-jpeg2000-metal), the Metal version.
 
 ## Tested configuration
 
