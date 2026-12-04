@@ -21,10 +21,10 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from . import _codestream, _openjpeg
+from . import _codestream, _openjpeg, _tpindex
 from ._codestream import CodestreamError, Unsupported
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 __all__ = ["decode", "decode_batch", "decode_cpu", "Image", "DecodeError", "device_report", "self_check",
            "configure", "clear_caches"]
 
@@ -70,6 +70,14 @@ def _read(src):
         return f.read()
 
 
+def _refuse_overflow(data):
+    """DecodeError for a file on which OpenJPEG 2.5.4 would write past the end of a heap buffer (_tpindex), on every
+    route, before OpenJPEG or the GPU runs: OpenJPEG's result on it is undefined, and it can end the process."""
+    why = _tpindex.openjpeg_overflow(data)
+    if why:
+        raise DecodeError(f"refused: {why}")
+
+
 def _types(info, dtype):
     from ._decoder import comp_dtypes
     return comp_dtypes([i["prec"] for i in info], [i["sgnd"] for i in info], dtype)
@@ -89,6 +97,7 @@ def decode_cpu(src, threads: int = 1, dtype: str = "narrow") -> Image:
     """OpenJPEG's own decode (the reference), as NumPy arrays: the same output types as decode() (dtype="int32":
     OpenJPEG's own int32)."""
     data = _read(src)
+    _refuse_overflow(data)
     try:
         ref = _openjpeg.decode(data, threads=threads)
     except _openjpeg.OpenJPEGError as e:
@@ -173,6 +182,7 @@ def decode(src, *, gpu: bool = True, cpu_below: int | None = None, dtype: str = 
     from ._decoder import comp_dtypes
     comp_dtypes([], [], dtype)                     # (checks the dtype argument)
     data = _read(src)
+    _refuse_overflow(data)
 
     def cpu(reason, threads=None):
         return _cpu_route(data, reason, threads, dtype, to_host)
@@ -223,6 +233,11 @@ def decode_batch(srcs, *, gpu: bool = True, dtype: str = "narrow", to_host: bool
     from ._decoder import comp_dtypes
     comp_dtypes([], [], dtype)                     # (checks the dtype argument)
     datas = [_read(s_) for s_ in srcs]
+    for i, d in enumerate(datas):
+        try:
+            _refuse_overflow(d)
+        except DecodeError as e:
+            raise DecodeError(f"file {i} of the list: {e}") from None
 
     def cpu(i, d, reason):
         try:

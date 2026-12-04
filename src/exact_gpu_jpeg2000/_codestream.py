@@ -114,6 +114,7 @@ class Codestream:
     has_ppm: bool = False
     has_eoc: bool = False
     trailing: int = 0            # bytes after EOC
+    stop: int | None = None      # where OpenJPEG's codestream reading ends (just after EOC); None: at the stream's end
     comments: int = 0
 
     @property
@@ -526,6 +527,7 @@ def parse_codestream(data: bytes, offset_in_file: int = 0) -> Codestream:
             cs.has_eoc = True
             cs.markers.add("EOC")
             cs.trailing = n - (o + 2)
+            cs.stop = o + 2
             break
         if code != SOT:
             raise CodestreamError(f"expected SOT or EOC at {o}, found {code:04X}")
@@ -624,11 +626,38 @@ def parse(data: bytes):
         raise CodestreamError(f"malformed header ({type(e).__name__}: {e})") from None
 
 
+# the top-level boxes OpenJPEG's box walk has a handler for, read anyway after the codestream (jp2.c)
+_JP2_HANDLED = (b"jP  ", b"ftyp", b"jp2h", b"jp2c", b"ihdr", b"colr", b"bpcc", b"pclr", b"cmap", b"cdef")
+
+
+def _regular_tail(data, p):
+    """Whether what follows the codestream from offset p is a tail OpenJPEG's end of decode certainly accepts.
+    opj_jp2_end_decompress runs the box walk again from just after EOC (jp2.c opj_jp2_setup_end_header_reading),
+    and fails the decode on a box it cannot read there: a second signature or ftyp box, a header box it rejects,
+    a length under 8, an XL length with a low word of 0, a known box past the end. Accepted here: fewer than 8 bytes,
+    or boxes of regular length (8 to what is left) whose type OpenJPEG has no handler for. Anything else (a second
+    jp2c or an unknown box running past the end among them, which OpenJPEG would take) is left to OpenJPEG."""
+    n = len(data)
+    while n - p >= 8:
+        lbox, tbox = _u32(data, p), data[p + 4:p + 8]
+        if lbox < 8 or lbox > n - p or tbox in _JP2_HANDLED:
+            return False
+        p += lbox
+    return True
+
+
 def _parse(data: bytes):
     data = bytes(data)
     if data[:12] == b"\x00\x00\x00\x0cjP  \r\n\x87\n":
         jp = parse_jp2(data)
         cs = parse_codestream(memoryview(data)[jp.jp2c_offset:jp.jp2c_offset + jp.jp2c_length], jp.jp2c_offset)
+        if cs.stop is None:
+            if jp.jp2c_offset + jp.jp2c_length != len(data):
+                raise Unsupported("a codestream without EOC that ends before the file does (OpenJPEG reads on into "
+                                  "what follows)")
+        elif not _regular_tail(data, jp.jp2c_offset + cs.stop):
+            raise Unsupported("bytes after the codestream that OpenJPEG reads as boxes when the decode ends, and may "
+                              "fail on")
         return jp, cs
     if data[:4] == b"\xff\x4f\xff\x51":
         return None, parse_codestream(data, 0)

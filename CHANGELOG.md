@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.1.2 (2026-12-03)
+
+Two fixes for crafted files only. In JP2 files: when a decode ends, OpenJPEG 2.5.4 reads the boxes that follow the
+codestream, and it fails the decode on one it cannot read there (a second file appended, an ftyp box, a malformed
+header box, a box with an invalid length). The GPU path stopped at the codestream, so for such a file `decode()`
+returned an image where OpenJPEG returns an error. Now the GPU path decodes a JP2 file only when what follows its
+codestream is fewer than 8 bytes or boxes OpenJPEG skips, and leaves any other file to OpenJPEG. No ordinary file
+was affected: of the 58 JP2 files of the test corpus that OpenJPEG decodes, the two this sends to OpenJPEG were
+already decoded there.
+
+A file on which OpenJPEG 2.5.4 writes past the end of a heap buffer is refused with `DecodeError` on every route,
+before OpenJPEG or the GPU runs. A valid TLM marker sizes each tile's tile-part index in OpenJPEG to the count it
+lists for the tile, and a further tile-part with TNsot 0 is written past its end; the result is undefined, and the
+process can end. The check follows OpenJPEG's reading of the TLM and of the tile-parts, and where it cannot follow
+it exactly, it refuses: of 1,500 fuzzed files with a TLM checked against an AddressSanitizer build of OpenJPEG, it
+refuses all 165 that overflow and 14 more, which OpenJPEG fails on. None of the 7,304 JPEG 2000 files the tests
+use (the gate corpus, public datasets, generated files; no fuzzed ones) is refused. OpenJPEG runs in the calling
+process, so for files you do not trust, decode in a separate one.
+
 ## 0.1.1 (2026-12-03)
 
 A fix for crafted JP2 files only. In a JP2 file whose palette boxes (pclr and cmap) sit outside the jp2h box,

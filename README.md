@@ -198,6 +198,7 @@ CPU where the GPU would have been faster, or the other way round; on the rest nv
 | for | Part 1 codestreams (`.j2k`, `.j2c`) and JP2 files (`.jp2`): 5/3 and 9/7, RCT, ICT or none; any tiling and offsets; precincts; code-blocks from 4×4 to 1024×4; all six code-block modes; any number of layers and levels; all five progression orders; SOP and EPH; PLT and TLM; ROI (maxshift); subsampled components; signed or unsigned, 1 to 16 bits tested |
 | declined to OpenJPEG, never approximated | JP2 palettes and channel definitions; packed packet headers (PPM, PPT); progression order changes (POC); unusual tile-part layouts; HTJ2K (Part 15) and Part 2; coordinates of 2^30 or more; a missing SOP marker or a PTERM failure; an int32 overflow where OpenJPEG's own builds differ |
 | rejected | a file OpenJPEG rejects is rejected by both routes (`DecodeError`) |
+| OpenJPEG in your process | the CPU route calls libopenjp2 inside the calling process, so a fault in OpenJPEG on a malformed file is a fault in yours: for files you do not trust, decode in a separate process (a worker you can restart), as you would with OpenJPEG itself. One class is refused on every route before OpenJPEG or the GPU sees it (`DecodeError`): a file whose TLM marker lists fewer tile-parts for a tile than the tile has, the extra ones with TNsot 0, on which OpenJPEG 2.5.4 writes past the end of a heap buffer (its tile-part index). None of the 7,304 JPEG 2000 files the tests use (the gate corpus, public datasets, generated files; no fuzzed ones) is refused |
 | builds that fuse | a GCC or Clang build with floating-point contraction on (CMake's Release default on ARM: Apple, Graviton, Jetson, Grace) gives other samples on lossy (9/7) files; lossless files are unaffected. On an Apple M4, clang's default build of OpenJPEG 2.5.4 differed from the reference on 474 of the 1,148 gate files, all lossy, and a build with `-ffp-contract=off` matched on all of them (an observation of the Mac port, `docs/CLAIMS.md`) |
 | not checked | other OpenJPEG versions (the library warns when the loaded one is not 2.5.4); GCC builds; Clang on x86-64 |
 
@@ -255,7 +256,7 @@ ej2k.configure()                                # optional: measure the routing 
 
 The only one: Windows 10 (64-bit), an NVIDIA GTX 1070 (8 GB, compute capability 6.1), Python 3.12, CuPy 14.2.0
 with the CUDA 12 runtime packages from pip, OpenJPEG 2.5.4 built with MSVC (no floating-point contraction). Nothing in the kernels is specific to
-this card, but other GPUs and Linux have not been run. Version 0.1.1.
+this card, but other GPUs and Linux have not been run. Version 0.1.2.
 
 ## Credit
 

@@ -72,7 +72,7 @@ plain copy was taken.
 
 | name | when |
 |---|---|
-| `DecodeError` | OpenJPEG, the reference, rejects the file; so does this library, on both routes |
+| `DecodeError` | OpenJPEG, the reference, rejects the file; so does this library, on both routes. Also raised, before OpenJPEG or the GPU runs, for a file on which OpenJPEG 2.5.4 would write past the end of a heap buffer (a TLM marker listing fewer tile-parts for a tile than the tile has; the message begins "refused:") |
 
 ## Environment variables
 
